@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سامانه سامانه نیرو و انبار ستاد</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f4fb;--card:#ffffffd9;--solid:#fff;--ink:#1d1a3b;--mut:#6a6e8e;--line:#e2e4f2;--pri:#6d5dfc;--pri2:#a855f7;--on:#fff;--bad:#e5484d;--ok:#10a37f;--warn:#e08a00;--sh:0 10px 32px #4c3fbf1c}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0d0c1f;--card:#18163299;--solid:#1a1836;--ink:#ecebff;--mut:#9b9dc6;--line:#2b2952;--pri:#7c6cff;--pri2:#b45cf0;--bad:#ff7a80;--ok:#3ed6b0;--warn:#f5b84a;--sh:0 10px 32px #0006}}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.8 "B Vazir",Vazirmatn,Tahoma,sans-serif;color:var(--ink);display:flex;min-height:100vh;background:radial-gradient(55rem 28rem at 100% -8%,#6d5dfc26,transparent),radial-gradient(45rem 28rem at 0 108%,#22d3ee22,transparent),var(--bg);background-attachment:fixed}
+nav{width:250px;flex:none;position:sticky;top:0;height:100vh;overflow-y:auto;padding:16px 10px;color:#e9e7ff;background:linear-gradient(170deg,#1b1550,#2d1b69 55%,#0e4a63)}
+nav b{display:flex;gap:10px;align-items:center;padding:6px 8px 18px;font-size:16px}nav b svg{width:30px;height:30px;padding:6px;border-radius:10px;background:linear-gradient(135deg,#8b7dff,#22d3ee)}
+nav button{display:flex;gap:10px;align-items:center;width:100%;background:none;border:0;color:inherit;text-align:right;padding:8px 12px;border-radius:10px;transition:.25s}
+nav button:hover{background:#ffffff1a;transform:translateX(-4px)}nav button.on{background:linear-gradient(90deg,#ffffff2e,#ffffff0d);box-shadow:inset -3px 0 0 #a78bfa;font-weight:700}
+nav svg{width:18px;height:18px;opacity:.9}nav summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;padding:8px 12px;margin-top:8px;color:#b9b3f5;font-size:12px;font-weight:700;letter-spacing:.5px}
+nav summary::after{content:"‹";transition:.3s}nav details[open]>summary::after{transform:rotate(-90deg)}nav details button{padding-right:22px}
+main{flex:1;min-width:0;padding:26px 28px}main>*{animation:up .55s cubic-bezier(.2,.8,.2,1) both}main>:nth-child(2){animation-delay:.07s}main>:nth-child(3){animation-delay:.14s}main>:nth-child(4){animation-delay:.21s}
+h1{font-size:24px;margin:0 0 18px;width:fit-content;background:linear-gradient(90deg,var(--pri),var(--pri2));-webkit-background-clip:text;background-clip:text;color:transparent}h3{font-size:15px;margin:0 0 10px}a{color:var(--pri)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;display:inline-flex;gap:6px;align-items:center;background:var(--solid);border:1px solid var(--line);border-radius:10px;padding:5px 14px;transition:transform .2s,box-shadow .2s,background .2s}
+button:hover{transform:translateY(-2px);box-shadow:0 6px 16px #6d5dfc2e}button:active{transform:scale(.97)}
+button.p{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border:0;box-shadow:0 6px 18px #6d5dfc4d}button.d{color:var(--bad)}button svg{width:15px;height:15px}
+input,select,textarea{background:var(--solid);border:1px solid var(--line);border-radius:10px;padding:6px 10px;max-width:100%;transition:.2s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--pri);box-shadow:0 0 0 4px color-mix(in srgb,var(--pri) 22%,transparent)}
+.card{background:var(--card);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:var(--sh);animation:up .55s cubic-bezier(.2,.8,.2,1) both}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));margin-bottom:16px}.grid>.card{margin:0;position:relative;animation-delay:calc(var(--i,0)*55ms);transition:.3s}.grid>.card:hover{transform:translateY(-5px);box-shadow:0 16px 40px #6d5dfc33}
+.chip{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;margin-bottom:6px;color:#fff;background:linear-gradient(135deg,#6d5dfc,#a855f7)}.chip svg{width:19px;height:19px}
+.c1{background:linear-gradient(135deg,#06b6d4,#3b82f6)}.c2{background:linear-gradient(135deg,#10b981,#14b8a6)}.c3{background:linear-gradient(135deg,#f59e0b,#f97316)}.c4{background:linear-gradient(135deg,#ec4899,#f43f5e)}.c5{background:linear-gradient(135deg,#8b5cf6,#6366f1)}
+.num{font-size:28px;font-weight:700;color:var(--pri)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px}table{width:100%;border-collapse:collapse}
+th,td{text-align:right;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--mut);font-weight:500;cursor:pointer;background:color-mix(in srgb,var(--pri) 7%,transparent)}tr:last-child td{border:0}
+tr td{animation:fade .35s both}tr:hover td{background:color-mix(in srgb,var(--pri) 6%,transparent)}
+.tag{border-radius:99px;padding:1px 11px;font-size:12px;background:color-mix(in srgb,currentColor 14%,transparent)}.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+.chart div{display:flex;gap:10px;align-items:center;margin:6px 0}.chart span{width:130px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--mut)}
+.chart i{height:11px;border-radius:99px;background:linear-gradient(90deg,var(--pri),#22d3ee);transform-origin:right;animation:grow 1s cubic-bezier(.2,.8,.2,1) both}
+dialog{width:min(740px,94vw);max-height:90vh;padding:22px;background:var(--solid);color:var(--ink);border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 80px #0005}
+dialog[open]{animation:pop .3s cubic-bezier(.2,.9,.3,1.2)}dialog::backdrop{background:#0d0c2a99;backdrop-filter:blur(5px);animation:fade .3s}
+fieldset{border:1px solid var(--line);border-radius:14px;margin:0 0 14px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}legend{font-weight:700;padding:0 8px;color:var(--pri)}
+label{display:flex;flex-direction:column;gap:2px}label[hidden]{display:none}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:0}dt{color:var(--mut);font-size:12px}dd{margin:0}
+#toast{position:fixed;bottom:20px;left:20px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;padding:10px 22px;border-radius:14px;box-shadow:var(--sh);display:none;z-index:99;animation:up .35s both}
+#login{position:fixed;inset:0;display:none;place-items:center;z-index:60;overflow:hidden;background:linear-gradient(135deg,#1b1550,#4c1d95 55%,#0e7490)}body.locked #login{display:grid}body.locked nav,body.locked main{display:none}
+.blob{position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(70px);opacity:.55;animation:float 12s ease-in-out infinite}.b1{background:#8b5cf6;top:-120px;right:-80px}.b2{background:#22d3ee;bottom:-140px;left:-100px;animation-delay:-6s}
+.lbox{position:relative;width:min(380px,92vw);padding:30px;border-radius:24px;background:var(--solid);display:grid;gap:12px;box-shadow:0 30px 80px #0006;animation:pop .6s cubic-bezier(.2,.9,.3,1.2)}.lbox.shake{animation:shake .4s}
+.logo{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;color:#fff;margin:0 auto;background:linear-gradient(135deg,#6d5dfc,#22d3ee)}.logo svg{width:28px;height:28px}.lbox h2{margin:0;text-align:center}.hint{margin:0;text-align:center;color:var(--mut);font-size:12px}
+#dp{position:fixed;z-index:100;width:272px;padding:12px;background:var(--solid);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 50px #0005;animation:pop .2s both}
+#dp button{min-height:0!important}.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.dh button{padding:2px 10px}
+.dg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}.dg small{color:var(--mut)}.dg button{padding:0;height:32px;justify-content:center;border:0;background:none;box-shadow:none}
+.dg button:hover{background:color-mix(in srgb,var(--pri) 15%,transparent);transform:none}.dg button.p{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff}.dg button.tdy{box-shadow:inset 0 0 0 1px var(--pri)}
+.df{display:flex;justify-content:space-between;margin-top:8px}.dpin{cursor:pointer}
+tr.rw,tr.rw td{cursor:pointer}
+.bar>.sq{flex:1 1 340px;min-width:200px;max-width:600px}.tb{display:flex;gap:8px;flex-wrap:wrap;margin-inline-start:auto}.back{margin-bottom:10px}
+button.bi,button.bo{color:#fff;border:0;font-weight:700;box-shadow:0 6px 18px #0003}button.bi{background:linear-gradient(135deg,#059669,#10b981 55%,#2dd4bf)}button.bo{background:linear-gradient(135deg,#ea580c,#f59e0b 55%,#fb7185)}button.big{padding:9px 22px;border-radius:14px;font-size:15px}button.sm{padding:3px 14px;border-radius:9px}
+.bar.item>input{flex:0 0 96px;width:96px;min-width:0}.bar.item{gap:6px}.bar.item .st{white-space:nowrap}.bar.item>[data-rm]{margin-inline-start:auto}.bar.item .st b{color:var(--pri)}
+.cx{position:absolute;top:12px;left:12px;width:34px;padding:0!important;justify-content:center;border-radius:50%;min-height:0!important;height:34px;z-index:2}.cx svg{width:18px;height:18px}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}@keyframes fade{from{opacity:0}}@keyframes grow{from{transform:scaleX(0)}}@keyframes pop{from{opacity:0;transform:scale(.92) translateY(10px)}}
+@keyframes float{50%{transform:translate(40px,30px) scale(1.1)}}@keyframes shake{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+#top,#ov{display:none}
+@media(max-width:760px){body{display:block}
+#top{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:20;padding:9px 14px;background:color-mix(in srgb,var(--solid) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);font-weight:700}#top svg{width:20px;height:20px;color:var(--pri)}#top button{padding:6px 9px}body.locked #top{display:none}
+nav{position:fixed;top:0;bottom:0;right:0;width:min(290px,84vw);height:auto;z-index:40;transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);box-shadow:-20px 0 60px #0006}body.nav-open nav{transform:none}
+#ov{display:block;position:fixed;inset:0;z-index:30;background:#0d0c2a88;backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:.3s}body.nav-open #ov{opacity:1;pointer-events:auto}
+main{padding:14px}h1{font-size:20px}.card{padding:14px;border-radius:16px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.num{font-size:22px}
+fieldset{grid-template-columns:1fr}dl{grid-template-columns:1fr 1fr}.bar>input,.bar>select{flex:1 1 130px;min-width:0}.bar>button{flex:1 1 auto;justify-content:center}.bar>.sq{flex:1 1 100%;max-width:none}.tb{flex:1 1 100%}.tb>button{flex:1 1 auto;justify-content:center}
+th,td{padding:8px}.chart span{width:90px}dialog{width:96vw;max-height:94vh;padding:16px;border-radius:16px}
+#toast{left:12px;right:12px;bottom:12px;text-align:center}button,input,select{min-height:40px}input,select,textarea{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{body.pr>nav,body.pr>main{display:none!important}dialog{max-height:none}nav,.bar,.noprint,#login{display:none!important}body{background:#fff;color:#000}.card{box-shadow:none;backdrop-filter:none}}
+</style>
+</head>
+<body>
+<div id="login"><div class="blob b1"></div><div class="blob b2"></div><form id="lf" class="lbox"><div class="logo"><i data-lucide="shield-check"></i></div><h2>ورود به سامانه</h2><p class="hint">نام کاربری پیش‌فرض: <b>azari</b> — رمز عبور: <b>123</b></p><label>نام کاربری<input id="lu" autocomplete="username"></label><label>رمز عبور<input id="lp" type="password" autocomplete="current-password"></label><p class="bad" id="le" style="margin:0"></p><button class="p" style="justify-content:center">ورود</button></form></div><header id="top"><button id="hb" aria-label="منو"><i data-lucide="menu"></i></button><i data-lucide="shield-check"></i><span>سامانه نیرو و انبار ستاد</span></header><div id="ov"></div><nav id="nav"></nav><main id="main"></main><dialog id="dlg"></dialog><div id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.462.0/dist/umd/lucide.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),KEY='setad-mvp-v1';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const en=s=>String(s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+const fa=n=>Number(n).toLocaleString('fa-IR',{maximumFractionDigits:2});
+const jfmt=new Intl.DateTimeFormat('en-US-u-ca-persian',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'UTC'});
+const jal=iso=>{if(!iso)return'';const p={};jfmt.formatToParts(new Date(iso)).forEach(x=>p[x.type]=x.value);return`${p.year}/${p.month}/${p.day}`};
+function toIso(s){const m=en(s).trim().match(/^(1[34]\d\d)[\/-](\d\d?)[\/-](\d\d?)$/);if(!m)return null;const[y,mo,d]=m.slice(1).map(Number),want=`${y}/${String(mo).padStart(2,0)}/${String(d).padStart(2,0)}`,off=(mo<=7?(mo-1)*31:(mo-1)*30+6)+d-1;for(let k=-3;k<4;k++){const iso=new Date(Date.UTC(y+621,2,21+off+k)).toISOString().slice(0,10);if(jal(iso)===want)return iso}return null}
+const today=()=>new Date().toISOString().slice(0,10);
+
+/* ساختار داده: [کلید, برچسب, نوع, تنظیمات] ؛ معادل مدل‌های Prisma در آینده */
+const L1=['مبتدی','مقدماتی','عمومی','تخصصی','پیشرفته','سایر'],L2=['مقدماتی','عمومی','تکمیلی','پیشرفته','مربیگری','سایر'],ST=['تعیین‌شده','در حال انجام','تکمیل‌شده','لغوشده'],YN=['خیر','بله'],AC=['فعال','غیرفعال'];
+const t=(k,l,o={})=>[k,l,'text',o],s=(k,l,a,o={})=>[k,l,'sel',{a,...o}],r=(k,l,ref,o={})=>[k,l,'ref',{ref,r:1,...o}],dt=(k,l,o={})=>[k,l,'date',o],area=(k,l,o={})=>[k,l,'area',o];
+const title=[t('title','عنوان',{r:1}),area('desc','توضیحات'),s('status','وضعیت',AC)];
+const other=k=>t(k+'Other','شرح سطح سفارشی',{if:[k,'سایر']}),member=r('member','عضو','members');
+const req=(k,l,ref,levels)=>[member,r(k,l,ref),s('level','سطح موردنیاز',levels),other('level'),dt('setDate','تاریخ تعیین',{r:1}),dt('due','مهلت انجام',{r:1}),s('status','وضعیت',ST),area('desc','توضیحات')];
+const G=(g,a)=>a.map(f=>(f[3].g=g,f));
+const E={
+members:['پرونده اعضا','users',[
+...G('هویتی',[t('first','نام',{r:1}),t('last','نام خانوادگی',{r:1}),t('father','نام پدر'),t('nid','کد ملی',{r:1,u:1,re:/^\d{10}$/}),t('idNo','شماره شناسنامه'),dt('birth','تاریخ تولد'),s('marital','وضعیت تأهل',['مجرد','متأهل']),['children','تعداد فرزندان','num',{min:0,max:30}]]),
+...G('شغل و تماس',[t('job','شغل'),t('mobile','تلفن همراه',{re:/^09\d{9}$/}),t('workTel','تلفن محل کار'),t('relTel','تلفن بستگان'),area('home','نشانی منزل'),area('workAddr','نشانی محل کار')]),
+...G('بانکی',[t('card','شماره کارت',{re:/^\d{16}$/}),t('sheba','شماره شبا',{re:/^IR\d{24}$/})]),
+...G('جسمانی',[s('blood','گروه خونی',['A+','A-','B+','B-','AB+','AB-','O+','O-']),s('health','وضعیت جسمانی',['سالم','دارای بیماری','دارای معلولیت','سایر']),area('healthDesc','شرح وضعیت')]),
+...G('تحصیلی',[s('edu','مقطع',['ابتدایی','راهنمایی','متوسطه','دیپلم','کاردانی','کارشناسی','کارشناسی ارشد','دکتری','حوزوی','سایر']),t('field','رشته')]),
+...G('بسیج و پوشاک',[s('basij','نوع عضویت',['عادی','فعال']),t('basijCode','کد بسیجی'),t('cloth','سایز لباس'),t('shoe','سایز کفش')]),
+...G('خدمت سربازی',[s('military','وضعیت خدمت',['پایان خدمت','معافیت دائم','معافیت موقت','معافیت تحصیلی','در حال خدمت','سایر']),s('place','محل خدمت',['سپاه','ارتش','ناجا/فراجا','سایر نیروهای مسلح','نامشخص']),t('exempt','دلیل معافیت')]),
+...G('ایثارگری و تکمیلی',[s('shrine','مدافع حرم',YN),t('guardCode','کد پاسداری'),s('veteran','جانباز',YN),['percent','درصد جانبازی','num',{min:0,max:100,if:['veteran','بله']}],area('notes','توضیحات تکمیلی')])]],
+units:['واحدها و گردان‌ها','building-2',[t('title','نام واحد',{r:1}),t('code','کد واحد'),area('desc','توضیحات'),s('status','وضعیت',AC)]],
+assigns:['انتساب اعضا به واحدها','link',[member,r('unit','واحد','units'),r('position','جایگاه','positions'),area('desc','توضیحات')]],
+positions:['جایگاه‌های سازمانی','briefcase',title],
+cats:['دسته‌بندی مهارت‌ها','folder',title],
+skills:['بانک مهارت‌ها','wrench',[title[0],r('cat','دسته‌بندی','cats'),...title.slice(1)]],
+courses:['بانک دوره‌های آموزشی','book-open',title],
+links:['ارتباط دوره و مهارت','git-merge',[r('course','دوره','courses'),r('skill','مهارت','skills')]],
+reqS:['مهارت‌های موردنیاز','target',req('skill','مهارت','skills',L1)],
+reqT:['دوره‌های موردنیاز','clipboard-list',req('course','دوره','courses',L2)],
+mskills:['مهارت‌های کسب‌شده','award',[member,r('skill','مهارت','skills'),s('level','سطح تسلط',L1),other('level'),area('desc','توضیحات')]],
+mtrain:['دوره‌های گذرانده‌شده','graduation-cap',[member,r('course','دوره','courses'),s('level','سطح دوره',L2),other('level'),dt('start','تاریخ شروع',{r:1}),dt('end','تاریخ پایان'),t('org','برگزارکننده'),['score','نمره (۰ تا ۲۰)','num',{min:0,max:20}],area('desc','توضیحات')]],
+prev:['آموزش‌ها و دوره‌های قبلی','history',[member,t('title','عنوان',{r:1}),t('org','برگزارکننده'),dt('date','تاریخ'),t('level','سطح'),area('desc','توضیحات')]],
+users:['کاربران سامانه','user-cog',[t('first','نام',{r:1}),t('last','نام خانوادگی',{r:1}),t('username','نام کاربری',{r:1,u:1}),['pass','رمز عبور','pass',{}],s('status','وضعیت',AC)]]};
+const MENU=['dash','members','units','assigns','positions','cats','skills','courses','links','reqS','reqT','mskills','mtrain','prev','users','reports'];
+
+/* داده نمونه */
+function seed(){const d={seq:1000};for(const k in E)d[k]=[];
+const add=(k,o)=>{const id=++d.seq;d[k].push({id,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),...o});return id};
+const U=['گردان امام علی (ع)','گردان امداد و نجات','واحد فناوری و پشتیبانی'].map((x,i)=>add('units',{title:x,code:'U-'+(i+1),status:'فعال'}));
+const P=['فرمانده','جانشین','معاون','مسئول','نیروی عادی'].map(x=>add('positions',{title:x,status:'فعال'}));
+const C=['نظامی','امدادی','فنی','غیرنظامی','مدیریتی','تخصصی'].map(x=>add('cats',{title:'مهارت‌های '+x,status:'فعال'}));
+const S=[['تیراندازی',0],['نقشه‌خوانی',0],['رزم انفرادی',0],['کمک‌های اولیه',1],['امداد جاده‌ای',1],['اطفای حریق',1],['برق‌کاری',2],['تعمیر خودرو',2],['شبکه رایانه‌ای',2],['آشپزی',3],['رانندگی پایه یک',3],['برنامه‌ریزی',4],['فن بیان',4],['عکاسی',5],['بی‌سیم و مخابرات',5]].map(([x,c])=>add('skills',{title:x,cat:C[c],status:'فعال'}));
+const K=['آموزش عمومی دفاعی','امداد و نجات','اطفای حریق','نقشه‌خوانی','مدیریت بحران','مخابرات','امنیت شبکه','مربیگری'].map(x=>add('courses',{title:x,status:'فعال'}));
+[[1,3],[2,5],[3,1],[5,14],[6,8]].forEach(([c,k])=>add('links',{course:K[c],skill:S[k]}));
+'علی محمدی,رضا احمدی,حسین کریمی,محمد رضایی,مهدی حسینی,امیر جعفری,سعید موسوی,حمید نوری'.split(',').forEach((n,i)=>{const[first,last]=n.split(' '),m=add('members',{first,last,father:'حسن',nid:'00'+(12345670+i),mobile:'0912000000'+i,birth:`19${80+i*2}-0${i+1}-15`,marital:i%2?'مجرد':'متأهل',children:i%2?0:2,blood:['A+','O+','B-','AB+'][i%4],health:'سالم',edu:['دیپلم','کارشناسی','کاردانی','کارشناسی ارشد'][i%4],basij:i%2?'عادی':'فعال',military:'پایان خدمت',veteran:'خیر',shrine:'خیر',job:'کارمند'});
+add('assigns',{member:m,unit:U[i%3],position:P[i<3?0:i<5?3:4]});
+add('mskills',{member:m,skill:S[i],level:L1[1+i%4]});add('mskills',{member:m,skill:S[(i+7)%15],level:'عمومی'});
+add('mtrain',{member:m,course:K[i],level:L2[i%3],start:'2025-05-10',end:'2025-05-20',org:'ستاد',score:14+i%6});
+add('reqS',{member:m,skill:S[(i+3)%15],level:'عمومی',setDate:'2026-01-10',due:i%2?'2026-09-01':'2027-05-01',status:ST[i%2]});
+add('reqT',{member:m,course:K[i%3?(i+1)%8:i],level:L2[i%3?1:i%3],setDate:'2025-04-01',due:'2027-02-01',status:i%3?ST[0]:ST[2]})});
+add('prev',{member:d.members[0].id,title:'دوره ICDL',org:'فنی و حرفه‌ای',date:'2019-06-01',level:'عمومی'});
+return d}
+let db;try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){}db=db||seed();
+let idb,idbOn=false,idbP;
+const idbOpen=()=>new Promise((ok,no)=>{const q=indexedDB.open('setad-db',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onerror=()=>no(q.error);
+q.onsuccess=()=>{const d=q.result;d.onversionchange=()=>{d.close();if(idb===d)idb=null};d.onclose=()=>{if(idb===d)idb=null};ok(d)}});
+const save=()=>{if(!idbOn){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){toast('ذخیره در مرورگر ممکن نیست')}return}
+const put=d=>{const tx=d.transaction('kv','readwrite'),os=tx.objectStore('kv');Object.keys(db).forEach(k=>os.put(db[k],k));
+tx.oncomplete=()=>{try{localStorage.removeItem(KEY)}catch(e){}};tx.onabort=()=>toast('ذخیره‌سازی ناموفق بود؛ همین حالا پشتیبان بگیرید')};
+if(idb){try{return put(idb)}catch(e){idb=null}}
+(idbP||=idbOpen().then(d=>{idb=d;idbP=null;return d},e=>{idbP=null;throw e})).then(put).catch(()=>toast('ذخیره‌سازی ناموفق بود؛ همین حالا پشتیبان بگیرید'))};
+function toast(m){const e=$('#toast');e.textContent=m;e.style.display='block';clearTimeout(e.h);e.h=setTimeout(()=>e.style.display='none',2500)}
+
+const get=(k,id)=>db[k].find(x=>x.id==id);
+const name=(k,id)=>{const o=get(k,id);return!o?'':k==='members'?o.first+' '+o.last:o.title};
+const val=(o,f)=>{const[k,,ty,c]=f,v=o[k];if(ty==='ref')return name(c.ref,v);if(ty==='date')return jal(v);if(k==='level'&&v==='سایر')return o.levelOther||v;return v??''};
+const open=x=>x.status===ST[0]||x.status===ST[1],late=x=>open(x)&&x.due<today();
+const days=x=>Math.floor((new Date(today())-new Date(x.due))/864e5);
+const badge=x=>`<span class="tag ${late(x)?'bad':x.status===ST[2]?'ok':'warn'}">${x.status}${late(x)?' · معوق':''}</span>`;
+const confirmBox=(msg,yes)=>{const d=$('#dlg');d.innerHTML=`<p>${esc(msg)}</p><button class="p" id="y">تأیید</button> <button id="n">انصراف</button>`;d.showModal();$('#y').onclick=()=>{d.close();yes()};$('#n').onclick=()=>d.close()};
+
+function form(k,id,preset={}){const fs=E[k][2],o=id?get(k,id):{setDate:today(),...preset},groups={};fs.forEach(f=>(groups[f[3].g||'اطلاعات']??=[]).push(f));
+const input=([key,l,ty,c])=>{const v=o[key]??'',a=`name="${key}"`;let h;
+if(ty==='sel'||ty==='ref'){const opts=ty==='sel'?c.a.map(x=>[x,x]):db[c.ref].filter(x=>x.status!=='غیرفعال'||x.id==v).map(x=>[x.id,name(c.ref,x.id)]);h=`<select ${a}><option value="">انتخاب کنید</option>${opts.map(([i,n])=>`<option value="${i}" ${i==v?'selected':''}>${esc(n)}</option>`).join('')}</select>`}
+else if(ty==='area')h=`<textarea ${a}>${esc(v)}</textarea>`;
+else h=`<input ${a} ${ty==='pass'?'type="password" autocomplete="new-password"':''} ${ty==='date'?'class="dpin" readonly inputmode="none" placeholder="انتخاب تاریخ"':ty==='num'?'class="numin" inputmode="decimal"':''} value="${ty==='pass'?'':esc(ty==='date'?pd(jal(v)):ty==='num'?fmtN(v):v)}">`;
+return`<label data-k="${key}">${l}${c.r?' *':''}${h}</label>`};
+const d=$('#dlg');d.innerHTML=`<form novalidate><h3>${id?'ویرایش':'ثبت'} — ${E[k][0]}</h3>${Object.entries(groups).map(([g,a])=>`<fieldset><legend>${g}</legend>${a.map(input).join('')}</fieldset>`).join('')}<p class="bad" id="err"></p><button class="p">ذخیره</button> <button type="button" id="x">انصراف</button></form>`;d.showModal();
+const f=d.querySelector('form'),cond=()=>fs.forEach(([key,,,c])=>{if(c.if)f.querySelector(`[data-k="${key}"]`).hidden=f.elements[c.if[0]].value!==c.if[1]});f.onchange=cond;cond();$('#x').onclick=()=>d.close();
+f.onsubmit=async e=>{e.preventDefault();const n={},bad=m=>$('#err').textContent=m;
+for(const[key,l,ty,c]of fs){let v=f.elements[key].value.trim();if(c.if&&f.elements[c.if[0]].value!==c.if[1])v='';
+if(c.re||ty==='num'||key==='username')v=en(v);if(ty==='num')v=v.replace(/[,٬]/g,'');if(key==='sheba')v=v.toUpperCase();
+if(ty==='pass'){if(!v){if(!id)return bad('رمز عبور الزامی است');continue}if(v.length<6)return bad('رمز عبور حداقل ۶ نویسه');if(!crypto.subtle)return bad('هش رمز در این مرورگر ممکن نیست');const salt=crypto.randomUUID(),h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+v));n.salt=salt;n.hash=[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,0)).join('');continue}
+if(c.r&&!v)return bad(l+' الزامی است');
+if(v&&ty==='date'){v=toIso(v);if(!v)return bad(l+' را به صورت ۱۴۰۵/۰۱/۳۱ وارد کنید')}
+if(v&&ty==='num'){v=+v;if(isNaN(v)||v<c.min||v>c.max)return bad(`${l} باید بین ${fa(c.min)} و ${fa(c.max)} باشد`)}
+if(v&&c.re&&!c.re.test(v))return bad(l+' معتبر نیست');
+if(c.u&&db[k].some(x=>x.id!==id&&x[key]===v))return bad(l+' تکراری است');
+n[key]=ty==='ref'?+v:v}
+if(n.end&&n.end<n.start)return bad('تاریخ پایان قبل از شروع است');
+const now=new Date().toISOString();let item;
+if(id){item=Object.assign(get(k,id),n,{updatedAt:now})}else{item={id:++db.seq,createdAt:now,updatedAt:now,...n};db[k].push(item)}
+save();d.close();toast('با موفقیت ذخیره شد');render();suggest(k,item)}}
+/* پیشنهاد تکمیل موردنیاز پس از ثبت سابقه */
+function suggest(k,x){const[rk,key,lv]=k==='mskills'?['reqS','skill',L1]:k==='mtrain'?['reqT','course',L2]:[];if(!rk)return;
+const q=db[rk].find(q=>open(q)&&q.member===x.member&&q[key]===x[key]&&(q.level==='سایر'||x.level==='سایر'?q.levelOther===x.levelOther&&q.level===x.level:lv.indexOf(x.level)>=lv.indexOf(q.level)));
+if(q)confirmBox('این سابقه با یک مهارت یا دوره موردنیازِ باز مطابقت دارد. وضعیت آن «تکمیل‌شده» ثبت شود؟',()=>{q.status=ST[2];save();render()})}
+function del(k,id){const refs=Object.keys(E).flatMap(t=>E[t][2].filter(f=>f[3].ref===k).map(f=>[t,f[0]]));
+if(k!=='members'&&refs.some(([t,f])=>db[t].some(x=>x[f]===id)))return toast('این مورد در سوابق استفاده شده و قابل حذف نیست');
+confirmBox(k==='members'?'عضو و تمام سوابق او حذف شود؟':'این مورد حذف شود؟',()=>{if(k==='members')refs.forEach(([t,f])=>db[t]=db[t].filter(x=>x[f]!==id));db[k]=db[k].filter(x=>x.id!==id);if(k==='members'&&view[0]==='member')view=['members'];save();render();toast('حذف شد')})}
+
+/* جدول عمومی: جست‌وجو، فیلتر، مرتب‌سازی، صفحه‌بندی، CSV و چاپ */
+let pf=null;function table(el,cols,rows,o={}){const st={q:'',f:{},p:0,sort:null,asc:1};
+el.innerHTML=`<div class="bar"><input class="sq" placeholder="جست‌وجو">${(o.filters||[]).map(i=>`<select data-f="${i}"><option value="">${cols[i]}: همه</option>${[...new Set(rows.map(r=>String(r.c[i])))].map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('')}</select>`).join('')}<div class="tb">${o.add?`<button class="${o.addClass||'p'}" data-add>${esc(o.addLabel||'ثبت مورد جدید')}</button>`:''}<button data-csv>خروجی CSV</button><button data-print>چاپ</button></div></div><div></div>`;
+let cur=rows;const out=el.lastElementChild;
+if(pf){const i=cols.indexOf(pf.col),sl=el.querySelector(`[data-f="${i}"]`);if(sl){if(![...sl.options].some(x=>x.value===pf.val))sl.add(new Option(pf.val,pf.val));sl.value=pf.val;st.f[i]=pf.val}pf=null}
+const setCnt=()=>{const h=o.cnt&&el.isConnected&&document.querySelector('#main>h1');if(!h)return;let sp=h.querySelector('.cnt');if(!sp){sp=document.createElement('span');sp.className='cnt';h.append(sp)}sp.textContent=` ( ${fa(cur.length)} مورد )`};
+const draw=()=>{cur=rows.filter(r=>en(r.c.join(' ')).includes(en(st.q))&&Object.entries(st.f).every(([i,v])=>!v||String(r.c[i])===v));
+if(st.sort!==null)cur.sort((a,b)=>String(a.c[st.sort]).localeCompare(String(b.c[st.sort]),'fa',{numeric:true})*st.asc);
+const pages=Math.ceil(cur.length/8)||1;st.p=Math.min(st.p,pages-1);
+out.innerHTML=cur.length?`<div class="tw"><table><tr>${cols.map((c,i)=>`<th data-s="${i}">${c}</th>`).join('')}<th></th></tr>${cur.slice(st.p*8,st.p*8+8).map(r=>`<tr${r.go?` class="rw" data-row="${r.go}"`:''}>${r.c.map(v=>`<td>${ST.includes(v)&&r.x?badge(r.x):esc(typeof v==='number'?fa(v):v)}</td>`).join('')}<td class="noprint">${r.a||''}</td></tr>`).join('')}</table></div><div class="bar"><span>${fa(cur.length)} رکورد — صفحه ${fa(st.p+1)} از ${fa(pages)}</span><button data-p="-1">قبلی</button><button data-p="1">بعدی</button></div>`:'<p>موردی برای نمایش وجود ندارد.</p>';setCnt()};
+el.querySelector('input').oninput=e=>{st.q=e.target.value;st.p=0;draw()};
+el.querySelectorAll('[data-f]').forEach(s=>s.onchange=()=>{st.f[s.dataset.f]=s.value;st.p=0;draw()});
+el.onclick=e=>{const b=e.target.closest('button,th');if(!b)return;const d=b.dataset;
+if('add'in d)o.add();if(d.s){st.asc=st.sort==d.s?-st.asc:1;st.sort=d.s;draw()}if(d.p){st.p=Math.max(0,st.p+ +d.p);draw()}
+if('print'in d)print();if('csv'in d){const q=v=>'"'+String(v).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"',a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+[cols,...cur.map(r=>r.c)].map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'}));a.download='report.csv';a.click()}};draw()}
+const acts=(k,id)=>`${k==='assigns'&&view[0]!=='member'?`<button data-go="member:${get('assigns',id)?.member}">مشاهده پرونده</button> `:k==='positions'?`<button data-go="position:${id}">مشاهده اعضا</button> `:k==='pcats'?`<button data-go="pcat:${id}">مشاهده کالاها</button> `:k==='members'?`<button data-go="member:${id}">مشاهده پرونده</button> `:k==='units'?`<button data-go="unit:${id}">اعضا</button> <button data-ur="${id}">گزارش</button> `:k==='skills'?`<button data-sk="${id}">افراد مربوطه</button> `:k==='courses'?`<button data-ck="${id}">افراد مربوطه</button> `:''}<button data-edit="${k}:${id}">ویرایش</button> <button class="d" data-del="${k}:${id}">حذف</button>`;
+const SHORT={members:['first','last','nid','mobile','edu','basij']};
+const NEW={members:'عضو جدید',units:'واحد جدید',assigns:'انتساب جدید',positions:'جایگاه جدید',cats:'دسته‌بندی جدید',skills:'مهارت جدید',courses:'دوره جدید',links:'ارتباط جدید',reqS:'مهارت موردنیاز جدید',reqT:'دوره موردنیاز جدید',mskills:'مهارت کسب‌شده جدید',mtrain:'دوره گذرانده جدید',prev:'آموزش قبلی جدید',users:'کاربر جدید'};
+function list(el,k,where,preset,hide){const fs=E[k][2].filter(f=>f[0]!==hide&&(SHORT[k]?SHORT[k].includes(f[0]):!['area','pass'].includes(f[2])&&!f[3].if)).slice(0,6),cols=fs.map(f=>f[1]);
+if(k==='units'||k==='positions')cols.push('تعداد اعضا');if(k==='members')cols.push('واحد / گردان');if(k==='pcats')cols.push('تعداد کالا');
+const rows=db[k].filter(where||(()=>1)).map(o=>({c:[...fs.map(f=>val(o,f)),...(k==='members'?[units(o.id)]:[]),...(k==='pcats'?[db.products.filter(p=>p.cat===o.id).length]:[]),...(k==='units'||k==='positions'?[new Set(db.assigns.filter(a=>a[k==='units'?'unit':'position']===o.id).map(a=>a.member)).size]:[])],a:acts(k,o.id),x:o.due?o:null,go:k==='members'?'member:'+o.id:k==='units'?'unit:'+o.id:k==='positions'?'position:'+o.id:k==='pcats'?'pcat:'+o.id:'edit:'+k+':'+o.id}));
+table(el,cols,rows,{addLabel:NEW[k],cnt:view[0]!=='member',add:()=>form(k,0,preset),filters:fs.map((f,i)=>['sel','ref'].includes(f[2])&&f[0]!=='member'?i:-1).filter(i=>i>=0).slice(0,3)})}
+
+const group=(a,f)=>a.reduce((o,x)=>{const k=f(x);o[k]=(o[k]||0)+1;return o},{});
+const chart=(t,o)=>{const m=Math.max(1,...Object.values(o));return`<div class="card chart"><h3>${t}</h3>${Object.entries(o).map(([k,v])=>`<div><span>${esc(k)}</span><i style="width:${v/m*45}%"></i>${fa(v)}</div>`).join('')||'داده‌ای نیست'}</div>`};
+const reqs=()=>[...db.reqS.map(x=>({...x,type:'مهارت',item:name('skills',x.skill)})),...db.reqT.map(x=>({...x,type:'دوره',item:name('courses',x.course)}))];
+const M=id=>name('members',id),units=m=>db.assigns.filter(a=>a.member===m).map(a=>name('units',a.unit)).join('، ');
+const of=(k,m)=>db[k].filter(x=>x.member===m);
+const avg=a=>{const n=a.filter(x=>x.score!==''&&x.score!=null).map(x=>x.score);return n.length?(n.reduce((a,b)=>a+b,0)/n.length).toFixed(2):'—'};
+const reqRow=x=>[M(x.member),x.type,x.item,x.level==='سایر'?x.levelOther:x.level,jal(x.due),x.status];
+const RC=['عضو','نوع','عنوان','سطح موردنیاز','مهلت','وضعیت'];
+/* گزارش‌ها: [عنوان, ستون‌ها, ردیف‌ها, فیلترها, نمودار] */
+const R=[
+['فهرست اعضا',['نام','کد ملی','تلفن همراه','واحد'],()=>db.members.flatMap(m=>(of('assigns',m.id).length?of('assigns',m.id):[{}]).map(a=>[M(m.id),m.nid,m.mobile,name('units',a.unit)||'بدون واحد'])),[3],3],
+['مهارت‌های اعضا',['عضو','مهارت','دسته‌بندی','سطح'],()=>db.mskills.map(x=>[M(x.member),name('skills',x.skill),name('cats',get('skills',x.skill).cat),x.level]),[1,2,3],2],
+['دوره‌های آموزشی',['دوره','عضو','سطح','نمره','برگزارکننده','شروع','پایان'],()=>db.mtrain.map(x=>[name('courses',x.course),M(x.member),x.level,x.score??'',x.org,jal(x.start),jal(x.end)]),[0,2,4],0],
+['موردنیازهای تکمیل‌نشده',RC,()=>reqs().filter(open).map(x=>({c:reqRow(x),x})),[0,1,5],1],
+['موردنیازهای معوق',[...RC,'روز تأخیر'],()=>reqs().filter(late).map(x=>({c:[...reqRow(x),days(x)],x})),[0,1],0],
+['وضعیت آموزشی اعضا',['عضو','گذرانده','میانگین نمره','موردنیاز','تکمیل‌نشده'],()=>db.members.map(m=>[M(m.id),of('mtrain',m.id).length,avg(of('mtrain',m.id)),of('reqT',m.id).filter(x=>x.status!==ST[3]).length,of('reqT',m.id).filter(open).length]),[],0],
+['وضعیت مهارتی اعضا',['عضو','تعداد مهارت','مهارت‌ها و سطح','موردنیاز','کسب‌نشده'],()=>db.members.map(m=>[M(m.id),of('mskills',m.id).length,of('mskills',m.id).map(x=>`${name('skills',x.skill)} (${x.level})`).join('، '),of('reqS',m.id).map(x=>name('skills',x.skill)).join('، '),of('reqS',m.id).filter(open).map(x=>name('skills',x.skill)).join('، ')]),[],0],
+['واحدهای سازمانی',['واحد','عضو','جایگاه','مهارت‌ها','تعداد دوره'],()=>db.assigns.map(a=>[name('units',a.unit),M(a.member),name('positions',a.position),of('mskills',a.member).map(x=>name('skills',x.skill)).join('، '),of('mtrain',a.member).length]),[0,2],0]];
+
+/* منوی گروه‌بندی‌شده */
+const openGroups=new Set();let lastView;
+function drawNav(v){const G=[
+['',['dash']],
+['اعضا',['members','memRep','memStat']],['واحدها و گردان‌ها',['units','positions','assigns','unitRep','unitStat']],
+['اطلاعات پایه',['cats','skills','courses','links']],
+['آموزش و مهارت',['reqS','reqT','mskills','mtrain','prev','reports','trStats']],
+['انبار',['whDash','pcats','products','whIn','whOut','whFlow','whRep']],
+
+['مدیریت سامانه',['users','backup']]];
+const cur={member:'members',unit:'units',product:'products',position:'positions',pcat:'pcats'}[v]||v;
+if(cur!==lastView){const g=G.find(g=>g[1].includes(cur));if(g)openGroups.add(g[0]);lastView=cur}
+const item=k=>{const icon=k==='dash'?'layout-dashboard':k==='reports'?'bar-chart-3':E[k][1],label=k==='dash'?'داشبورد':k==='reports'?'گزارشات آموزش و مهارت‌های اعضا':E[k][0];
+return`<button data-go="${k}" class="${k===cur?'on':''}"><i data-lucide="${icon}"></i>${label}</button>`};
+$('#nav').innerHTML='<b><i data-lucide="shield-check"></i>سامانه نیرو و انبار ستاد</b>'+G.map(([t,ks])=>t?`<details data-g="${t}" ${openGroups.has(t)?'open':''}><summary>${t}</summary>${ks.map(item).join('')}</details>`:ks.map(item).join('')).join('')+navFoot();
+document.querySelectorAll('#nav details').forEach(d=>d.ontoggle=()=>openGroups[d.open?'add':'delete'](d.dataset.g))}
+let view=['dash'],tab=0,rep=0;
+function render(){const[v,id]=view,m=$('#main');
+drawNav(v);
+m.onclick=null;
+if(v==='dash'){const q=reqs();m.innerHTML=`<h1>داشبورد</h1><div class="grid">${[['اعضا',db.members.length],['واحدها',db.units.length],['مهارت‌های تعریف‌شده',db.skills.length],['دوره‌های تعریف‌شده',db.courses.length],['سوابق آموزشی',db.mtrain.length],['مهارت‌های ثبت‌شده',db.mskills.length],['موردنیازهای باز',q.filter(open).length],['موردنیازهای تکمیل‌شده',q.filter(x=>x.status===ST[2]).length],['موردنیازهای معوق',q.filter(late).length]].map(([a,b])=>`<div class="card">${a}<div class="num">${fa(b)}</div></div>`).join('')}</div><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(290px,1fr))">${chart('توزیع اعضا در واحدها',group(db.assigns,a=>name('units',a.unit)))}${chart('سوابق دوره‌ها',group(db.mtrain,a=>name('courses',a.course)))}${chart('وضعیت موردنیازها',group(q,x=>x.status))}${chart('پراکندگی مهارت‌ها',group(db.mskills,x=>name('cats',get('skills',x.skill).cat)))}</div><button class="d" id="reset">بازنشانی داده‌های دمو</button>`;
+$('#reset').onclick=()=>confirmBox('همه اطلاعات پاک و داده نمونه جایگزین شود؟',()=>{db=seed();save();render()})}
+else if(v==='reports'){const[tt,cols,fn,fl,ci]=R[rep],rows=fn().map(x=>Array.isArray(x)?{c:x}:x);m.innerHTML=`<h1>گزارشات آموزش و مهارت‌های اعضا</h1><div class="bar">${R.map((x,i)=>`<button data-rep="${i}" class="${i===rep?'p':''}">${x[0]}</button>`).join('')}</div>${chart('نمودار: تعداد ردیف به تفکیک '+cols[ci],group(rows,x=>x.c[ci]))}<div class="card" id="t"></div>`;table($('#t'),cols,rows,{filters:fl,cnt:1})}
+else if(v==='member'){const o=get('members',id),p={member:id},q=reqs().filter(x=>x.member===id);
+const TABS=['اطلاعات پرسنلی','سازمانی','مهارت‌ها','مهارت‌های موردنیاز','دوره‌ها','دوره‌های موردنیاز','آموزش‌های قبلی','وضعیت کلی'],TK=[,'assigns','mskills','reqS','mtrain','reqT','prev'];
+m.innerHTML=`<h1>پرونده ${esc(M(id))}</h1><div class="grid">${[['مهارت کسب‌شده',of('mskills',id).length],['مهارت موردنیاز',of('reqS',id).length],['دوره گذرانده',of('mtrain',id).length],['دوره موردنیاز',of('reqT',id).length],['موردنیاز تکمیل‌شده',q.filter(x=>x.status===ST[2]).length],['موردنیاز باقی‌مانده',q.filter(open).length]].map(([a,b])=>`<div class="card">${a}<div class="num">${fa(b)}</div></div>`).join('')}</div><div class="bar">${TABS.map((x,i)=>`<button data-tab="${i}" class="${i===tab?'p':''}">${x}</button>`).join('')}<button data-edit="members:${id}">ویرایش اطلاعات</button></div><div class="card" id="t"></div>`;
+const el=$('#t');
+if(tab===0)el.innerHTML=[...new Set(E.members[2].map(f=>f[3].g))].map(g=>`<h3>${g}</h3><dl>${E.members[2].filter(f=>f[3].g===g).map(f=>`<div><dt>${f[1]}</dt><dd>${esc(val(o,f))||'—'}</dd></div>`).join('')}</dl><br>`).join('');
+else if(tab===7)el.innerHTML=`<p>میانگین نمرات: ${avg(of('mtrain',id))}</p>${q.map(x=>`<p>${x.type}: ${esc(x.item)} — مهلت ${jal(x.due)} ${badge(x)}</p>`).join('')||'<p>مهارت یا دوره موردنیازی تعریف نشده است.</p>'}`;
+else list(el,TK[tab],x=>x.member===id,p,'member')}
+else if(v==='unit'){m.innerHTML=`<h1>${esc(name('units',id))}</h1><div class="card" id="t"></div>`;list($('#t'),'assigns',x=>x.unit===id,{unit:id},'unit')}
+else if(v==='position'){m.innerHTML=`<h1>اعضای جایگاه ${esc(name('positions',id))}</h1><div class="card" id="t"></div>`;list($('#t'),'assigns',x=>x.position===id,{position:id},'position')}
+else{m.innerHTML=`<h1>${E[v][0]}</h1><div class="card" id="t"></div>`;list($('#t'),v)}
+window.lucide&&lucide.createIcons()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.go){const[v,id]=d.go.split(':');view=[v,+id];tab=0;render()}
+if(d.tab){tab=+d.tab;render()}if(d.rep){rep=+d.rep;render()}
+if(d.edit){const[k,i]=d.edit.split(':');form(k,+i)}if(d.del){const[k,i]=d.del.split(':');del(k,+i)}});
+/* ===== ماژول انبار ===== */
+E.whDash=['داشبورد انبار','warehouse',[]];
+E.products=['کالاها','package',[t('title','نام کالا',{r:1}),r('cat','دسته‌بندی','pcats'),s('unit','واحد شمارش',['عدد','بسته','جفت','دستگاه','کیلوگرم','متر','سایر'],{r:1}),['min','حداقل موجودی','num',{min:0,max:1e9}],area('desc','شرح و مشخصات'),area('notes','توضیحات تکمیلی'),s('status','وضعیت',AC)]];
+E.pcats=['دسته‌بندی کالاها','boxes',title];NEW.pcats='دسته‌بندی کالا جدید';
+E.whIn=['ثبت ورود','arrow-down-to-line',[]];E.whOut=['ثبت خروج','arrow-up-from-line',[]];E.whFlow=['گردش کالا','arrow-left-right',[]];E.whRep=['گزارش‌های انبار','bar-chart-3',[]];
+MENU.push('whDash','products','pcats','whIn','whOut','whFlow','whRep');
+const TY={in:'ورود',initial:'موجودی اولیه',out:'خروج'},sign=r=>r.type==='out'?-1:1;
+const nowD=()=>new Date().toLocaleDateString('en-CA'),nowT=()=>new Date().toTimeString().slice(0,5),jdt=a=>jal(a.slice(0,10))+' '+a.slice(11,16);
+const sorted=list=>[...list].sort((a,b)=>a.at.localeCompare(b.at)||a.id-b.id);
+function moves(list=db.receipts){const bal={};return sorted(list).flatMap(r=>r.items.map(i=>({r,p:i.product,q:i.qty,b:bal[i.product]=Math.round(((bal[i.product]||0)+sign(r)*i.qty)*1000)/1000})))}
+const stock=p=>db.receipts.reduce((a,r)=>a+r.items.reduce((b,i)=>b+(i.product===p?sign(r)*i.qty:0),0),0).toFixed(3)*1;
+const level=p=>stock(p.id)<=0?'ناموجود':stock(p.id)<(p.min||0)?'کمبود موجودی':'موجود';
+/* ثبت یکپارچه رسید: یا همه اقلام یا هیچ‌کدام */
+function commit(rec){const ps=new Set(rec.items.map(i=>i.product)),bad=moves([...db.receipts,rec]).find(x=>ps.has(x.p)&&x.b<0);if(bad)return`موجودی «${name('products',bad.p)}» کافی نیست (در این تاریخ یا پس از آن منفی می‌شود)`;
+db.receipts.push(rec);save()}
+const newRec=(type,o)=>{const id=++db.seq;return{id,no:(type==='out'?'OUT-':'IN-')+id,type,createdAt:new Date().toISOString(),...o}};
+const readFile=f=>new Promise((ok,no)=>{if(f.size>3e6)return no('هر پیوست حداکثر ۳ مگابایت');const x=new FileReader();x.onload=()=>ok({name:f.name,data:x.result});x.readAsDataURL(f)});
+
+function whSeed(d){for(const k in E)d[k]=d[k]||[];if(d.receipts)return d;d.receipts=[];
+const add=(k,o)=>{const id=++d.seq;d[k].push({id,...o});return id};
+const C=['اقلام امدادی','پوشاک','تجهیزات مخابراتی','ملزومات اداری','تجهیزات اردویی'].map(x=>add('pcats',{title:x,status:'فعال'}));
+const P='کیف کمک اولیه,0,عدد;باند,0,بسته;برانکارد,0,عدد;لباس کار,1,عدد;پوتین,1,جفت;کلاه,1,عدد;بی‌سیم,2,دستگاه;باتری بی‌سیم,2,عدد;کابل,2,متر;کاغذ A4,3,بسته;خودکار,3,بسته;چادر,4,دستگاه;پتو,4,عدد;کیسه خواب,4,عدد;چراغ قوه,4,عدد'.split(';').map(x=>{const[n,c,u]=x.split(',');return add('products',{title:n,cat:C[c],unit:u,min:5,status:'فعال'})});
+const rc=(type,day,items,o={})=>{const id=++d.seq;d.receipts.push({id,no:(type==='out'?'OUT-':'IN-')+id,type,at:day+'T09:00',items,...o})};
+rc('initial','2026-10-01',P.slice(0,13).map((p,i)=>({product:p,qty:i%4?20:24})));
+rc('in','2026-12-02',[{product:P[0],qty:10},{product:P[6],qty:5}],{party:'شرکت تأمین'});
+[['علی محمدی',1,3],['رضا احمدی',4,2],['حسین کریمی',12,20]].forEach(([n,i,q],k)=>rc('out','2026-12-0'+(5+k),[{product:P[i],qty:q}],{party:n,reason:'تحویل به فرد',memberId:d.members.find(m=>m.first+' '+m.last===n)?.id||null}));
+return d}
+const baseSeed=seed;seed=()=>whSeed(baseSeed());whSeed(db);save();
+const baseDel=del;del=(k,id)=>{if(k==='products'&&db.receipts.some(r=>r.items.some(i=>i.product===id)))return toast('کالای دارای گردش حذف نمی‌شود؛ آن را غیرفعال کنید');baseDel(k,id)};
+
+function recForm(out,pre){const d=$('#dlg'),prods=db.products.filter(p=>p.status!=='غیرفعال');
+const inp=(n,l,a='')=>`<label>${l}<input name="${n}" ${a}></label>`;
+const row=()=>`<div class="bar item"><select aria-label="کالا" ${pre?'disabled':''}>${pre?'':'<option value="">انتخاب کالا</option>'}${(pre?db.products.filter(p=>p.id==pre):prods).map(p=>`<option value="${p.id}">${esc(p.title)}</option>`).join('')}</select><b>${out?'خروج':'اضافه کردن'}</b><input class="numin" inputmode="decimal" placeholder="تعداد"><span class="st"></span>${pre?'':'<button type="button" data-rm>حذف</button>'}</div>`;
+const pp=pre&&get('products',pre),itemsFs=`<fieldset style="display:block"><legend>اقلام</legend>${pp?`<p>${esc(pp.title)} | کد ${esc(pp.code||'')} | ${esc(name('pcats',pp.cat))} | واحد: ${esc(pp.unit)}</p>`:''}<div id="items">${row()}</div>${pre?'':'<button type="button" id="more">افزودن قلم</button>'}</fieldset>`;
+d.innerHTML=`<form novalidate><h3>ثبت ${out?'خروج':'ورود'} کالا${pre?' — '+esc(name('products',pre)):''} (شماره رسید خودکار)</h3>${pre?itemsFs:''}<fieldset><legend>مشخصات رسید</legend>${inp('date','تاریخ *',`class="dpin" readonly inputmode="none" value="${pd(jal(nowD()))}"`)}${inp('time','ساعت *',`type="time" value="${nowT()}"`)}${out?inp('party','تحویل‌گیرنده *','list="people"')+inp('phone','شماره تماس')+inp('dept','واحد تحویل‌گیرنده')+`<label>علت خروج<select name="reason">${['مصرف','تحویل به فرد','انتقال به واحد دیگر','امانت','اسقاط','سایر'].map(x=>`<option>${x}</option>`).join('')}</select></label>`:`<label>نوع ورود<select name="kind"><option value="in">ورود</option><option value="initial">موجودی اولیه</option></select></label>`+inp('party','تأمین‌کننده')+inp('doc','شماره فاکتور/سند')+inp('order','شماره سفارش')}${inp('note','توضیحات')}${inp('file','پیوست','type="file" accept="image/*,.pdf"')}</fieldset><datalist id="people">${[...new Set([...db.members.map(m=>M(m.id)),...db.receipts.filter(r=>r.type==='out').map(r=>r.party)])].map(x=>`<option value="${esc(x)}">`).join('')}</datalist>${pre?'':itemsFs}<p class="bad" id="err"></p><button class="${out?'bo':'bi'} big">ثبت رسید</button> <button type="button" id="x">انصراف</button></form>`;d.showModal();
+const f=d.querySelector('form'),box=$('#items');$('#x').onclick=()=>d.close();if($('#more'))$('#more').onclick=()=>box.insertAdjacentHTML('beforeend',row());
+box.onclick=e=>{if(e.target.matches('[data-rm]')&&box.children.length>1)e.target.parentNode.remove()};
+box.onchange=e=>{const w=e.target.closest('.item'),p=get('products',w.querySelector('select').value);w.querySelector('.st').innerHTML=p?`مورد ${out?'از':'به'} <b>${fa(stock(p.id))}</b> مورد موجود فعلی`:''};
+if(pre){const sl=box.querySelector('select');sl.value=pre;box.onchange({target:sl});box.querySelector('input').focus()}let busy=false;f.onsubmit=async e=>{e.preventDefault();if(busy)return;const bad=m=>$('#err').textContent=m,v=n=>f.elements[n]?.value.trim()||'';
+const date=toIso(v('date'));if(!date||!v('time'))return bad('تاریخ یا ساعت معتبر نیست');if(out&&!v('party'))return bad('نام تحویل‌گیرنده الزامی است');
+const items=[...box.children].map(w=>({product:+w.querySelector('select').value,qty:num(w.querySelector('input').value)}));
+if(items.some(i=>!i.product||!(i.qty>0)))return bad('کالا و تعداد همه ردیف‌ها را کامل کنید');
+busy=true;let file=null;try{if(f.elements.file.files[0])file=await readFile(f.elements.file.files[0])}catch(m){busy=false;return bad(m)}
+const rec=newRec(out?'out':v('kind'),{at:date+'T'+v('time'),items,file,party:v('party'),phone:v('phone'),dept:v('dept'),reason:v('reason'),doc:v('doc'),order:v('order'),note:v('note'),memberId:out?db.members.find(m=>M(m.id)===v('party'))?.id||null:null});
+const err=commit(rec);if(err){busy=false;return bad(err)}d.close();toast('رسید '+rec.no+' ثبت شد');render()}}
+function showRec(id){const r=db.receipts.find(x=>x.id===id),d=$('#dlg');
+d.innerHTML=`<h3>رسید ${TY[r.type]} ${r.no}</h3><p>${jdt(r.at)}</p>${[['طرف تحویل',r.party],['تماس',r.phone],['واحد',r.dept],['علت',r.reason],['فاکتور',r.doc],['سفارش',r.order],['توضیحات',r.note]].filter(x=>x[1]).map(([a,b])=>`<div>${a}: ${esc(b)}</div>`).join('')}<table><tr><th>کالا</th><th>تعداد</th><th>واحد</th></tr>${r.items.map(i=>`<tr><td>${esc(name('products',i.product))}</td><td>${fa(i.qty)}</td><td>${get('products',i.product).unit}</td></tr>`).join('')}</table>${r.file?`<p><a download="${esc(r.file.name)}" href="${esc(r.file.data)}">دانلود پیوست</a></p>`:''}<p>امضای تحویل‌دهنده: ............ امضای تحویل‌گیرنده: ............</p><div class="bar"><button class="p" id="pr">چاپ</button><button id="x">بستن</button></div>`;d.showModal();
+$('#x').onclick=()=>d.close();$('#pr').onclick=()=>{document.body.classList.add('pr');print();document.body.classList.remove('pr')}}
+function reverseRec(id){const r=db.receipts.find(x=>x.id===id),d=$('#dlg');
+d.innerHTML=`<h3>برگشت رسید ${r.no}</h3><p><input id="why" placeholder="دلیل برگشت"></p><p class="bad" id="err"></p><button class="p" id="y">تأیید برگشت</button> <button id="x">انصراف</button>`;d.showModal();$('#x').onclick=()=>d.close();
+$('#y').onclick=()=>{const why=$('#why').value.trim();if(!why)return $('#err').textContent='دلیل الزامی است';
+const rec=newRec(r.type==='out'?'in':'out',{at:nowD()+'T'+nowT(),items:r.items,party:r.party,memberId:r.memberId,reversalOf:r.id,reason:'برگشت / اصلاح',note:`برگشت ${r.no}: ${why}`});
+const err=commit(rec);if(err)return $('#err').textContent=err;d.close();render()}}
+
+const FC=['تاریخ و ساعت','نوع','کالا','دسته‌بندی','تعداد','موجودی پس از عملیات','تأمین‌کننده','تحویل‌گیرنده','شماره رسید','توضیحات'];
+const flow=()=>moves().reverse().map(({r,p,q,b})=>({go:'rc:'+r.id,at:r.at,p,r,q,c:[jdt(r.at),TY[r.type],name('products',p),name('pcats',get('products',p).cat),q,b,r.type!=='out'?r.party||'':'',r.type==='out'?r.party:'',r.no,r.note||''],a:`<button data-rc="${r.id}">رسید</button>`}));
+/* جدول با فیلتر بازه تاریخ */
+function ranged(el,cols,rows,filters){el.innerHTML='<div class="bar">از <input size="11" class="dpin" readonly inputmode="none" placeholder="انتخاب تاریخ"> تا <input size="11" class="dpin" readonly inputmode="none" placeholder="انتخاب تاریخ"><button>اعمال بازه</button></div><div></div>';
+const[a,z]=el.querySelectorAll('input'),out=el.lastElementChild;table(out,cols,rows,{filters,cnt:1});
+el.querySelector('button').onclick=()=>{const from=a.value?toIso(a.value):'0',to=z.value?toIso(z.value):'9';if(!from||!to)return toast('تاریخ معتبر نیست');table(out,cols,rows.filter(x=>x.at.slice(0,10)>=from&&x.at.slice(0,10)<=to),{filters,cnt:1})}}
+const PC=['کد','نام کالا','دسته‌بندی','واحد','موجودی','حداقل','وضعیت'];
+const prow=(p,a='')=>({go:'prod:'+p.id,c:[p.code,p.title,name('pcats',p.cat),p.unit,stock(p.id),p.min||0,level(p)],a:`<button data-prod="${p.id}">جزئیات</button> ${a}`});
+let prodId=0,whr=0;
+const WR=['موجودی فعلی','ورود کالا','خروج کالا','تحویل به اشخاص','گردش یک کالا','زیر حداقل','بدون موجودی'];
+
+const baseRender=render;render=function(){db.products.forEach(p=>p.code||='K-'+p.id);baseRender();const v=view[0],m=$('#main');
+if(v==='member'){const rows=flow().filter(x=>x.r.memberId===view[1]);m.insertAdjacentHTML('beforeend',`<div class="card"><h3>کالاهای تحویلی از انبار</h3>${rows.map(x=>`<p>${x.c[0]} — ${esc(x.c[2])}: ${fa(x.q)} (${x.c[1]}، ${x.c[8]})</p>`).join('')||'<p>کالایی ثبت نشده است.</p>'}</div>`);return}
+if(!['whDash','products','pcat','whIn','whOut','whFlow','whRep','product'].includes(v))return;
+const page=(h,top='')=>{m.innerHTML=`<h1>${h}</h1>${top}<div class="card" id="w"></div>`;return $('#w')};
+const act=db.products;
+if(v==='whDash'){const month=jal(nowD()).slice(0,7),sum=out=>db.receipts.filter(r=>(out?r.type==='out':r.type==='in')&&!r.reversalOf&&jal(r.at.slice(0,10)).startsWith(month)).reduce((a,r)=>a+r.items.reduce((b,i)=>b+i.qty,0),0);
+const el=page('داشبورد انبار',`<div class="grid">${[['انواع کالا',act.length],['دارای موجودی',act.filter(p=>stock(p.id)>0).length],['ناموجود',act.filter(p=>stock(p.id)<=0).length],['زیر حداقل',act.filter(p=>stock(p.id)<(p.min||0)).length],['ورود ماه جاری',sum(0)],['خروج ماه جاری',sum(1)]].map(([a,b])=>`<div class="card">${a}<div class="num">${fa(b)}</div></div>`).join('')}</div><div class="card"><h3>آخرین تراکنش‌ها</h3>${flow().slice(0,5).map(x=>`<p>${x.c[0]} — ${x.c[1]}: ${esc(x.c[2])} (${fa(x.q)})</p>`).join('')}</div>`);table(el,PC,act.map(p=>prow(p)),{filters:[2,6]})}
+else if(v==='products'||v==='pcat'){const cid=v==='pcat'?view[1]:0,c=cid&&get('pcats',cid);table(page(c?'کالاهای دسته‌بندی '+esc(c.title):'کالاها'),PC.filter((_,i)=>i!==5),act.filter(p=>!cid||p.cat===cid).map(p=>{const r=prow(p,`${inOut(p)}<button data-edit="products:${p.id}">ویرایش</button> <button class="d" data-del="products:${p.id}">حذف</button>`);r.c.splice(5,1);return r}),{addLabel:'کالای جدید',cnt:1,add:()=>form('products',0,cid?{cat:cid}:{}),filters:[2,3,5]})}
+else if(v==='product'){const p=get('products',prodId),rows=flow().filter(x=>x.p===prodId),tot=out=>rows.filter(x=>(x.r.type==='out')===out).reduce((a,x)=>a+x.q,0);
+const el=page(esc(p.title),`<div class="grid">${[['موجودی فعلی',stock(p.id)],['مجموع ورود',tot(false)],['مجموع خروج',tot(true)]].map(([a,b])=>`<div class="card">${a}<div class="num">${fa(b)}</div></div>`).join('')}</div><div class="card"><p>کد ${p.code} | ${esc(name('pcats',p.cat))} | ${p.unit} | ${p.status||'فعال'}</p><p>${esc(p.desc||'')} ${esc(p.notes||'')}</p>${p.img?`<img src="${esc(p.img)}" alt="تصویر کالا" style="max-width:200px"><br>`:''}${p.status==='غیرفعال'?'':`<div class="bar"><button class="bi big" data-pin="${p.id}">ثبت ورود</button><button class="bo big" data-pout="${p.id}">ثبت خروج</button></div>`}</div>`);
+ranged(el,FC,rows,[1,7])}
+else if(v==='whIn'||v==='whOut'){const out=v==='whOut';table(page(E[v][0]),['شماره رسید','تاریخ','نوع','طرف تحویل','اقلام'],sorted(db.receipts).reverse().filter(r=>(r.type==='out')===out).map(r=>{const done=r.reversalOf||db.receipts.some(x=>x.reversalOf===r.id);return{go:'rc:'+r.id,c:[r.no,jdt(r.at),r.reversalOf?'برگشتی':TY[r.type],r.party||'',r.items.map(i=>`${name('products',i.product)} (${i.qty})`).join('، ')],a:`<button data-rc="${r.id}">مشاهده و چاپ</button> ${done?'':`<button class="d" data-rev="${r.id}">برگشت</button>`}`}}),{addClass:out?'bo':'bi',addLabel:out?'ثبت خروج جدید':'ثبت ورود جدید',cnt:1,add:()=>recForm(out),filters:[2,3]})}
+else if(v==='whFlow')ranged(page('گردش کالا'),FC,flow(),[1,2,7]);
+else{const el=page('گزارش‌های انبار',`<div class="bar">${WR.map((x,i)=>`<button data-wr="${i}" class="${i===whr?'p':''}">${x}</button>`).join('')}</div>`);
+if([0,5,6].includes(whr))table(el,PC,act.filter(p=>whr===0||(whr===5?stock(p.id)<(p.min||0):stock(p.id)<=0)).map(p=>prow(p)),{filters:[1,2],cnt:1});
+else ranged(el,FC,flow().filter(x=>whr===1?x.r.type!=='out':whr===2||whr===3?x.r.type==='out':true),whr===3?[7,2,3]:whr===4?[2,1]:[2,3,7])}
+window.lucide&&lucide.createIcons()};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.rc)showRec(+d.rc);if(d.rev)reverseRec(+d.rev);if(d.prod){prodId=+d.prod;view=['product'];render()}if(d.wr){whr=+d.wr;render()}});
+/* ذخیره‌سازی IndexedDB، پشتیبان‌گیری و بازیابی */
+function idbInit(){return idbOpen().then(d=>new Promise(ok=>{const g=d.transaction('kv').objectStore('kv'),ks=g.getAllKeys(),vs=g.getAll();
+vs.onsuccess=()=>{if(ks.result.includes('members')&&ks.result.includes('seq')){db={};ks.result.forEach((k,i)=>db[k]=vs.result[i]);whSeed(db)}
+idb=d;idbOn=true;save();try{navigator.storage?.persist?.()}catch(e){}ok()}})).catch(()=>toast('IndexedDB در دسترس نیست؛ ذخیره‌سازی موقت'))}
+function navFoot(){let u='';try{u=sessionStorage.getItem('setad-user')||''}catch(e){}return`<div style="margin-top:14px;border-top:1px solid #ffffff1f;padding-top:8px"><small style="display:block;padding:2px 12px;color:#b9b3f5">کاربر: ${esc(u)}</small><button data-lo>خروج از سامانه</button></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if('bk'in b.dataset){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='setad-backup-'+new Date().toLocaleDateString('en-CA')+'.json';a.click();try{localStorage.setItem('setad-lastbackup',Date.now())}catch(x){}render();toast('فایل پشتیبان ذخیره شد')}
+if('rs'in b.dataset)$('#rsf').click()});
+document.addEventListener('change',async e=>{if(e.target.id!=='rsf'||!e.target.files[0])return;let o;try{o=JSON.parse(await e.target.files[0].text())}catch(x){}
+if(!o||!Array.isArray(o.members)||!Array.isArray(o.receipts)||typeof o.seq!=='number'){e.target.value='';return toast('فایل پشتیبان معتبر نیست')}
+confirmBox('همه اطلاعات فعلی با این پشتیبان جایگزین شود؟',()=>{db=o;whSeed(db);save();view=['dash'];render();toast('بازیابی انجام شد')})});
+/* ورود، آیکون‌ها و انیمیشن اعداد */
+const mkAdmin=d=>({id:++d.seq,first:'آقای آذری',last:'جانفدا',username:'azari',salt:'setad-default',hash:'42fe1a2986ce349ab5e6e52b09cd1ab8e38368f46ffe042e73630e96e1d2950e',status:'فعال',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()});
+const seed0=seed;seed=()=>{const d=seed0();d.users=[mkAdmin(d)];return d};
+const ensureAdmin=()=>{let mg=0;db.users.forEach(u=>{if(u.hash==='797e117f7bbcd5edda708a8cc082664dd8975e139c8da73c5a7c3111109721b4'){Object.assign(u,{first:'آقای آذری',last:'جانفدا',username:'azari',salt:'setad-default',hash:'42fe1a2986ce349ab5e6e52b09cd1ab8e38368f46ffe042e73630e96e1d2950e'});mg=1}});if(mg)save();if(!db.users.some(u=>u.status!=='غیرفعال'&&u.hash)){db.users.push(mkAdmin(db));save()}};
+const sha=async x=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(x)))].map(b=>b.toString(16).padStart(2,0)).join('');
+let authed=false;try{authed=sessionStorage.getItem('setad-auth')==='1'}catch(e){}
+const setLocked=l=>{document.body.classList.toggle('locked',l);if(l){const df=db.users.some(u=>u.hash==='42fe1a2986ce349ab5e6e52b09cd1ab8e38368f46ffe042e73630e96e1d2950e'&&u.status!=='غیرفعال');document.querySelector('.hint').hidden=!df;$('#lu').value=df?'azari':'';$('#lp').value='';setTimeout(()=>{$('#lu').focus();$('#lu').select()},60)}window.lucide&&lucide.createIcons()};
+$('#lf').onsubmit=async e=>{e.preventDefault();const un=en($('#lu').value.trim()),pw=$('#lp').value;let ok=null;
+for(const u of db.users)if(u.username===un&&u.status!=='غیرفعال'&&u.hash&&await sha(u.salt+pw)===u.hash){ok=u;break}
+if(!ok){$('#le').textContent='نام کاربری یا رمز عبور اشتباه است';const b=$('#lf');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');return}
+authed=true;$('#le').textContent='';try{sessionStorage.setItem('setad-auth','1');sessionStorage.setItem('setad-user',ok.username)}catch(x){}setLocked(false);render()};
+document.addEventListener('click',e=>{if(e.target.closest('[data-lo]')){authed=false;try{sessionStorage.removeItem('setad-auth')}catch(x){}setLocked(true)}});
+const ICONS={'گزارش':'bar-chart-3','افراد مربوطه':'users','پاک کردن فیلترها':'eraser','ثبت ورود':'arrow-down-to-line','ثبت خروج':'arrow-up-from-line','ثبت ورود جدید':'arrow-down-to-line','ثبت خروج جدید':'arrow-up-from-line','ثبت مورد جدید':'plus','افزودن قلم':'plus','ویرایش':'pencil','ویرایش اطلاعات':'pencil','حذف':'trash-2','مشاهده پرونده':'folder-open','اعضا':'users','خروجی CSV':'download','چاپ':'printer','مشاهده و چاپ':'printer','رسید':'receipt','جزئیات':'eye','برگشت':'undo-2','اعمال بازه':'filter','ذخیره':'check','ثبت رسید':'check','تأیید':'check','انصراف':'x','بستن':'x','بازنشانی داده‌های دمو':'rotate-ccw','ورود':'log-in','خروج از سامانه':'log-out','پشتیبان‌گیری (فایل JSON)':'database-backup','بازیابی از پشتیبان':'upload'};
+const CI=[[/ناموجود/,'package-x'],[/معوق/,'alarm-clock'],[/تکمیل/,'circle-check'],[/باز|باقی|موردنیاز/,'hourglass'],[/زیر حداقل/,'triangle-alert'],[/ورود/,'arrow-down-to-line'],[/خروج/,'arrow-up-from-line'],[/عضو/,'users'],[/واحد/,'building-2'],[/مهارت/,'award'],[/دوره|آموزش/,'graduation-cap'],[/کالا|موجود/,'package']];
+const cardIcon=t=>(CI.find(([r])=>r.test(t))||[0,'activity'])[1];
+function countUp(n){const to=parseFloat(en(n.textContent).replace(/[^\d.]/g,''));if(isNaN(to)||to>1e6)return;const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/800);n.textContent=fa(Math.round(to*(1-Math.pow(1-k,3))*100)/100);k<1&&requestAnimationFrame(f)})(t0)}
+const mo=new MutationObserver(()=>{clearTimeout(mo.t);mo.t=setTimeout(deco,30)}),obs=()=>mo.observe(document.body,{childList:true,subtree:true});
+function deco(){mo.disconnect();let i=0;pdAll();
+document.querySelectorAll('#main .grid>.card:not([data-d])').forEach(c=>{c.dataset.d=1;const n=c.querySelector('.num');if(!n)return;c.style.setProperty('--i',i);c.insertAdjacentHTML('afterbegin',`<span class="chip c${i++%6}"><i data-lucide="${cardIcon(c.firstChild.textContent.trim())}"></i></span>`);countUp(n)});
+document.querySelectorAll('main button:not([data-i]),dialog button:not([data-i]),nav button:not([data-i])').forEach(b=>{b.dataset.i=1;const k=ICONS[b.textContent.trim()]||(b.hasAttribute('data-add')?'plus':b.hasAttribute('data-back')?'arrow-right':'');if(k&&!b.querySelector('svg,i'))b.insertAdjacentHTML('afterbegin',`<i data-lucide="${k}"></i>`)});
+window.lucide&&lucide.createIcons();obs()}
+/* انتخابگر تاریخ شمسی و جداکننده هزارگان */
+const pd=x=>String(x).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const fmtN=v=>{v=en(String(v??'')).replace(/[^\d.]/g,'');if(!v)return'';const[i,...d]=v.split('.');return pd(i.replace(/\B(?=(\d{3})+(?!\d))/g,'٬')+(d.length?'.'+d.join(''):''))};
+const num=v=>+en(String(v)).replace(/[,٬]/g,'');
+document.addEventListener('input',e=>{const t=e.target;if(!t.classList?.contains('numin'))return;const n=en(t.value.slice(0,t.selectionStart)).replace(/[^\d.]/g,'').length;t.value=fmtN(t.value);let c=0,p=0;for(;p<t.value.length&&c<n;p++)if(/[۰-۹.]/.test(t.value[p]))c++;t.setSelectionRange(p,p)});
+const MN=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'],mlen=(y,m)=>m<7?31:m<12?30:toIso(`${y}/12/30`)?30:29;
+let dp;const closeDP=()=>{dp&&dp.remove();dp=null};
+function openDP(inp){closeDP();const sel=toIso(inp.value),[y0,m0]=jal(sel||today()).split('/').map(Number);let y=y0,m=m0;dp=document.createElement('div');dp.id='dp';(inp.closest('dialog')||document.body).appendChild(dp);
+const p2=n=>String(n).padStart(2,0),draw=()=>{const wd=(new Date(toIso(`${y}/${m}/1`)+'T00:00:00Z').getUTCDay()+1)%7,ts=jal(today());
+dp.innerHTML=`<div class="dh"><button type="button" data-y="-1">«</button><button type="button" data-m="-1">‹</button><b>${MN[m-1]} ${pd(y)}</b><button type="button" data-m="1">›</button><button type="button" data-y="1">»</button></div><div class="dg">${[...'شیدسچپج'].map(x=>`<small>${x}</small>`).join('')}${'<span></span>'.repeat(wd)}${Array.from({length:mlen(y,m)},(_,i)=>{const k=`${y}/${p2(m)}/${p2(i+1)}`;return`<button type="button" data-d="${i+1}" class="${sel&&jal(sel)===k?'p':''} ${ts===k?'tdy':''}">${pd(i+1)}</button>`}).join('')}</div><div class="df"><button type="button" data-t>امروز</button><button type="button" data-c>پاک کردن</button></div>`};
+dp.onclick=e=>{const b=e.target.closest('button');e.stopPropagation();if(!b)return;const d=b.dataset;const done=v=>{inp.value=v;inp.dispatchEvent(new Event('change',{bubbles:true}));closeDP()};
+if(d.d)done(pd(`${y}/${p2(m)}/${p2(d.d)}`));else if('t'in d)done(pd(jal(today())));else if('c'in d)done('');
+else{if(d.y)y+=+d.y;if(d.m){m+=+d.m;if(m<1){m=12;y--}if(m>12){m=1;y++}}draw()}};
+draw();const r=inp.getBoundingClientRect(),h=dp.offsetHeight;dp.style.left=Math.max(8,Math.min(innerWidth-280,r.right-272))+'px';dp.style.top=(r.bottom+h+10>innerHeight?Math.max(8,r.top-h-6):r.bottom+6)+'px'}
+document.addEventListener('click',e=>{const t=e.target;if(t.classList?.contains('dpin'))openDP(t);else closeDP()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDP();if((e.key==='Enter'||e.key===' ')&&e.target.classList?.contains('dpin')){e.preventDefault();openDP(e.target)}});
+addEventListener('scroll',closeDP,true);
+/* ترمیم یک‌باره: داده‌های نمونه‌ی قدیمی که موجودی منفی داشتند */
+const heal=()=>{if(db.healed)return;const mn={};moves().forEach(x=>mn[x.p]=Math.min(mn[x.p]??0,x.b));Object.entries(mn).filter(([,v])=>v<0).forEach(([p,v])=>{const it=sorted(db.receipts).filter(r=>r.type==='initial').flatMap(r=>r.items).find(i=>i.product==p);if(it)it.qty+=-v});db.healed=1;save()};
+const curUser=()=>{try{return sessionStorage.getItem('setad-user')}catch(e){}};
+const del0=del;del=(k,id)=>{if(k==='users'){const u=get('users',id),act=db.users.filter(x=>x.status!=='غیرفعال'&&x.hash);if(u&&act.length<=1&&act.includes(u))return toast('آخرین کاربر فعال قابل حذف نیست');if(u&&u.username===curUser())return toast('کاربری که با آن وارد شده‌اید قابل حذف نیست')}del0(k,id)};
+E.backup=['پشتیبان‌گیری و بازیابی','database-backup',[]];E.product=['جزئیات کالا','package',[]];E.pcat=['کالاهای دسته‌بندی','boxes',[]];MENU.push('backup');
+const r3=render;render=function(){db.backup??=[];db.product??=[];r3();if(view[0]!=='backup')return;let lb=null;try{lb=localStorage.getItem('setad-lastbackup')}catch(e){}const old=!lb||(Date.now()-lb)/864e5>7;
+$('#main').innerHTML=`<h1>پشتیبان‌گیری و بازیابی</h1><div class="card"><p class="${old?'warn':'ok'}">${lb?'آخرین پشتیبان: '+jal(new Date(+lb).toISOString().slice(0,10)):'هنوز پشتیبان نگرفته‌اید.'}${old?' — پیشنهاد می‌شود هر هفته پشتیبان بگیرید.':''}</p><p>داده‌ها فقط داخل همین مرورگر نگهداری می‌شوند. فایل پشتیبان شامل همه اطلاعات (اعضا، انبار، کاربران و پیوست‌ها) است.</p><div class="bar"><button class="p" data-bk>پشتیبان‌گیری (فایل JSON)</button><button data-rs>بازیابی از پشتیبان</button></div><input type="file" id="rsf" accept=".json" hidden><p id="pst" style="color:var(--mut)"></p></div>`;
+navigator.storage?.persisted?.().then(p=>{const e=$('#pst');if(e)e.textContent='ذخیره‌سازی پایدار مرورگر: '+(p?'فعال':'غیرفعال (در کمبود فضا ممکن است مرورگر داده را پاک کند؛ پشتیبان بگیرید)')});window.lucide&&lucide.createIcons()};
+/* منوی همبرگری موبایل */
+const navOpen=v=>document.body.classList.toggle('nav-open',v);
+document.addEventListener('click',e=>{if(e.target.closest('#hb'))navOpen();else if(e.target.id==='ov'||e.target.closest('nav [data-go]'))navOpen(false)});
+document.addEventListener('keydown',e=>e.key==='Escape'&&navOpen(false));
+/* آمار و نمودار اعضا و واحدها */
+E.memStat=['آمار و نمودار اعضا','activity',[]];E.unitStat=['آمار و نمودار واحدها','pie-chart',[]];MENU.push('memStat','unitStat');
+let msSel=0;const r6=render;render=function(){db.memStat??=[];db.unitStat??=[];r6();if(view[0]==='memStat')memStat($('#main'));if(view[0]==='unitStat')unitStat($('#main'));window.lucide&&lucide.createIcons()};
+const topN=(o,n)=>Object.fromEntries(Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,n)),ageOf=b=>b?Math.floor((Date.now()-new Date(b))/315576e5):null,av=(a,d=10)=>a.length?Math.round(a.reduce((p,c)=>p+c,0)/a.length*d)/d:0;
+const grid3=h=>`<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">${h}</div>`,cardsH=c=>`<div class="grid">${c.map(([a,n])=>`<div class="card">${a}<div class="num">${fa(n)}</div></div>`).join('')}</div>`;
+function memStat(m){m.innerHTML=`<h1>آمار و نمودار اعضا</h1><div class="card"><label>محدوده آمار<select id="ms"><option value="0">همه اعضا</option>${db.units.map(u=>`<option value="${u.id}" ${u.id===msSel?'selected':''}>${esc(u.title)}</option>`).join('')}</select></label></div><div id="mb"></div>`;
+const show=()=>{const ids=msSel&&new Set(db.assigns.filter(a=>a.unit===msSel).map(a=>a.member)),ms=db.members.filter(x=>!ids||ids.has(x.id)),n=ms.length||1,ages=ms.map(x=>ageOf(x.birth)).filter(x=>x!=null),cnt=f=>ms.filter(f).length,g=f=>group(ms,x=>f(x)||'نامشخص'),L=['زیر ۲۵','۲۵ تا ۳۴','۳۵ تا ۴۴','۴۵ تا ۵۴','۵۵ و بالاتر'],ag=Object.fromEntries(L.map(k=>[k,0])),ch={};
+ages.forEach(a=>ag[L[a<25?0:a<35?1:a<45?2:a<55?3:4]]++);ms.forEach(x=>{const k=pd(Math.min(4,x.children||0)===4?'4+':x.children||0);ch[k]=(ch[k]||0)+1});
+const as=db.assigns.filter(a=>ms.some(x=>x.id===a.member));
+$('#mb').innerHTML=cardsH([['تعداد اعضا',ms.length],['میانگین سن',av(ages)],['متأهل',cnt(x=>x.marital==='متأهل')],['میانگین فرزندان',av(ms.map(x=>x.children||0))],['بسیجی فعال',cnt(x=>x.basij==='فعال')],['جانباز',cnt(x=>x.veteran==='بله')],['مدافع حرم',cnt(x=>x.shrine==='بله')],['بدون واحد',cnt(x=>!db.assigns.some(a=>a.member===x.id))]])+grid3([chart('مقطع تحصیلی',g(x=>x.edu)),chart('گروه سنی',ag),chart('وضعیت تأهل',g(x=>x.marital)),chart('تعداد فرزندان',ch),chart('وضعیت خدمت',g(x=>x.military)),chart('عضویت بسیج',g(x=>x.basij)),chart('گروه خونی',g(x=>x.blood)),chart('وضعیت جسمانی',g(x=>x.health)),chart('ایثارگری',{'جانباز':cnt(x=>x.veteran==='بله'),'مدافع حرم':cnt(x=>x.shrine==='بله')}),chart('شغل (۸ مورد پرتکرار)',topN(g(x=>x.job),8)),chart('جایگاه‌های سازمانی',group(as,a=>name('positions',a.position))),chart('اعضا به تفکیک واحد',group(as,a=>name('units',a.unit)))].join(''))+'<div class="card"><h3>مقایسه واحدها</h3><div id="mt"></div></div>';
+table($('#mt'),['واحد','اعضا','میانگین سن','متأهل','بسیجی فعال','جانباز','مدافع حرم'],db.units.map(u=>{const r=db.members.filter(x=>db.assigns.some(a=>a.unit===u.id&&a.member===x.id));return{go:'unit:'+u.id,c:[u.title,r.length,av(r.map(x=>ageOf(x.birth)).filter(x=>x!=null)),r.filter(x=>x.marital==='متأهل').length,r.filter(x=>x.basij==='فعال').length,r.filter(x=>x.veteran==='بله').length,r.filter(x=>x.shrine==='بله').length],a:`<button data-ur="${u.id}">گزارش</button>`}}),{});window.lucide&&lucide.createIcons()};
+$('#ms').onchange=e=>{msSel=+e.target.value;show()};show()}
+function unitStat(m){const rq=[...db.reqS,...db.reqT],mem=u=>new Set(db.assigns.filter(a=>a.unit===u).map(a=>a.member));
+const rows=db.units.map(u=>{const ms=mem(u.id),r=rq.filter(x=>ms.has(x.member)),act=r.filter(x=>x.status!==ST[3]),tr=db.mtrain.filter(x=>ms.has(x.member));return{u,n:ms.size,sk:db.mskills.filter(x=>ms.has(x.member)).length,tr:tr.length,avg:av(tr.map(x=>x.score).filter(x=>typeof x==='number'),100),op:r.filter(open).length,lt:r.filter(late).length,rate:act.length?Math.round(act.filter(x=>x.status===ST[2]).length/act.length*100):0}});
+const by=f=>Object.fromEntries(rows.map(r=>[r.u.title,f(r)])),per={};db.assigns.forEach(a=>(per[a.member]??=new Set()).add(a.unit));
+m.innerHTML=`<h1>آمار و نمودار واحدها و گردان‌ها</h1>`+cardsH([['تعداد واحدها',rows.length],['واحدهای فعال',db.units.filter(u=>u.status!=='غیرفعال').length],['میانگین اعضای هر واحد',av(rows.map(r=>r.n))],['اعضای بزرگ‌ترین واحد',Math.max(0,...rows.map(r=>r.n))],['واحدهای بدون عضو',rows.filter(r=>!r.n).length],['کل انتساب‌ها',db.assigns.length],['اعضای چندواحدی',Object.values(per).filter(x=>x.size>1).length]])+grid3([chart('اعضا به تفکیک واحد',by(r=>r.n)),chart('مهارت‌های کسب‌شده',by(r=>r.sk)),chart('دوره‌های گذرانده',by(r=>r.tr)),chart('میانگین نمره دوره‌ها',by(r=>r.avg)),chart('درصد تکمیل موردنیازها',by(r=>r.rate)),chart('موردنیازهای باز',by(r=>r.op)),chart('موردنیازهای معوق',by(r=>r.lt)),chart('جایگاه‌ها در کل واحدها',group(db.assigns,a=>name('positions',a.position)))].join(''))+'<div class="card"><h3>جدول مقایسه</h3><div id="ut"></div></div>';
+table($('#ut'),['واحد','اعضا','مهارت‌ها','دوره‌ها','میانگین نمره','موردنیاز باز','موردنیاز معوق','درصد تکمیل'],rows.map(r=>({go:'unit:'+r.u.id,c:[r.u.title,r.n,r.sk,r.tr,r.avg||'—',r.op,r.lt,r.rate],a:`<button data-ur="${r.u.id}">گزارش</button>`})),{})}
+/* بستن مودال: آیکون و کلیک بیرون */
+const sm=HTMLDialogElement.prototype.showModal;HTMLDialogElement.prototype.showModal=function(){sm.call(this);if(!this.querySelector('.cx'))this.insertAdjacentHTML('afterbegin','<button type="button" class="cx" aria-label="بستن"><i data-lucide="x"></i></button>');window.lucide&&lucide.createIcons()};
+document.addEventListener('click',e=>{const t=e.target,cx=t.closest?.('.cx');if(cx)return cx.closest('dialog').close();
+if(t.tagName==='DIALOG'&&t.open){const r=t.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)t.close()}});
+/* گزارش اعضا و گزارش واحدها */
+let unitSel=0;E.memRep=['گزارش اعضا','search',[]];E.unitRep=['گزارش واحدها و گردان‌ها','pie-chart',[]];MENU.push('memRep','unitRep');
+const r4=render;render=function(){db.memRep??=[];db.unitRep??=[];r4();const m=$('#main');if(view[0]==='memRep')memRep(m);if(view[0]==='unitRep')unitRep(m);window.lucide&&lucide.createIcons()};
+function memRep(m){const MF=[['unit','واحد'],['pos','جایگاه'],['edu','مقطع تحصیلی'],['marital','وضعیت تأهل'],['military','وضعیت خدمت'],['basij','عضویت بسیج'],['veteran','جانباز'],['shrine','مدافع حرم'],['blood','گروه خونی'],['health','وضعیت جسمانی'],['skill','مهارت'],['course','دوره گذرانده']],
+src={unit:db.units,pos:db.positions,skill:db.skills,course:db.courses},opts=k=>src[k]?src[k].map(x=>[x.id,x.title]):E.members[2].find(f=>f[0]===k)[3].a.map(x=>[x,x]);
+m.innerHTML=`<h1>گزارش اعضا</h1><div class="card"><div class="bar">${MF.map(([k,l])=>`<label style="min-width:140px">${l}<select data-mf="${k}"><option value="">همه</option>${opts(k).map(([v,t])=>`<option value="${v}">${esc(t)}</option>`).join('')}</select></label>`).join('')}<label>سن از<input data-mf="amin" class="numin" size="4" inputmode="numeric"></label><label>تا<input data-mf="amax" class="numin" size="4" inputmode="numeric"></label></div><button type="button" id="mclr">پاک کردن فیلترها</button></div><div class="card" id="mr"></div>`;
+const card=m.querySelector('.card'),age=b=>b?Math.floor((Date.now()-new Date(b))/315576e5):'';
+const run=()=>{if(!$('#mr'))return;const f={};m.querySelectorAll('[data-mf]').forEach(e=>f[e.dataset.mf]=e.value);
+const rows=db.members.filter(x=>{const as=of('assigns',x.id);return(!f.unit||as.some(a=>a.unit==f.unit))&&(!f.pos||as.some(a=>a.position==f.pos))&&(!f.skill||of('mskills',x.id).some(a=>a.skill==f.skill))&&(!f.course||of('mtrain',x.id).some(a=>a.course==f.course))&&['edu','marital','military','basij','veteran','shrine','blood','health'].every(k=>!f[k]||x[k]===f[k])&&(!f.amin||age(x.birth)>=num(f.amin))&&(!f.amax||age(x.birth)<=num(f.amax))})
+.map(x=>({go:'member:'+x.id,c:[M(x.id),x.nid,x.mobile||'',of('assigns',x.id).map(a=>name('units',a.unit)+' ('+name('positions',a.position)+')').join('، '),x.edu||'',x.marital||'',x.military||'',x.basij||'',age(x.birth),...(f.blood?[x.blood||'']:[]),...(f.health?[x.health||'']:[])],a:`<button data-go="member:${x.id}">مشاهده پرونده</button>`}));
+table($('#mr'),['نام','کد ملی','تلفن همراه','واحد / جایگاه','مقطع','تأهل','وضعیت خدمت','بسیج','سن',...(f.blood?['گروه خونی']:[]),...(f.health?['وضعیت جسمانی']:[])],rows,{cnt:1})};
+card.onchange=card.oninput=run;$('#mclr').onclick=()=>{m.querySelectorAll('[data-mf]').forEach(e=>e.value='');run()};run()}
+function unitRep(m){m.innerHTML=`<h1>گزارش واحدها و گردان‌ها</h1><div class="card"><label>واحد<select id="us"><option value="0">همه واحدها</option>${db.units.map(u=>`<option value="${u.id}" ${u.id===unitSel?'selected':''}>${esc(u.title)}</option>`).join('')}</select></label></div><div id="ub"></div>`;
+const rq=ms=>[...db.reqS,...db.reqT].filter(x=>ms.has(x.member)),mem=u=>new Set(db.assigns.filter(a=>a.unit===u).map(a=>a.member)),cnt=(k,ms)=>db[k].filter(x=>ms.has(x.member)).length;
+const show=()=>{const b=$('#ub');if(!unitSel){b.innerHTML='<div class="card" id="ut"></div>';return table($('#ut'),['واحد','کد','اعضا','مهارت‌های کسب‌شده','دوره‌های گذرانده','موردنیازهای باز','موردنیازهای معوق'],db.units.map(u=>{const ms=mem(u.id);return{go:'unit:'+u.id,c:[u.title,u.code||'',ms.size,cnt('mskills',ms),cnt('mtrain',ms),rq(ms).filter(open).length,rq(ms).filter(late).length],a:`<button data-ur="${u.id}">گزارش</button>`}}),{cnt:1})}
+const u=get('units',unitSel),ms=mem(unitSel),as=db.assigns.filter(a=>a.unit===unitSel),sk=db.mskills.filter(x=>ms.has(x.member));
+b.innerHTML=`<div class="grid">${[['اعضا',ms.size],['مهارت‌های کسب‌شده',sk.length],['دوره‌های گذرانده',cnt('mtrain',ms)],['موردنیازهای باز',rq(ms).filter(open).length],['موردنیازهای معوق',rq(ms).filter(late).length]].map(([a,n])=>`<div class="card">${a}<div class="num">${fa(n)}</div></div>`).join('')}</div><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(290px,1fr))">${chart('جایگاه‌ها',group(as,a=>name('positions',a.position)))}${chart('مهارت‌های اعضا',group(sk,x=>name('skills',x.skill)))}</div><div class="card" id="ut"></div>`;
+table($('#ut'),['عضو','جایگاه','مهارت‌ها','دوره‌ها','موردنیازهای باز','موردنیازهای معوق'],[...ms].map(id=>({go:'member:'+id,c:[M(id),as.filter(a=>a.member===id).map(a=>name('positions',a.position)).join('، '),of('mskills',id).map(x=>name('skills',x.skill)).join('، '),of('mtrain',id).length,rq(new Set([id])).filter(open).length,rq(new Set([id])).filter(late).length],a:`<button data-go="member:${id}">مشاهده پرونده</button>`})),{cnt:1})};
+$('#us').onchange=e=>{unitSel=+e.target.value;show()};show()}
+/* آمار و نمودار آموزش و مهارت */
+E.trStats=['آمار و نمودار آموزش و مهارت','activity',[]];MENU.push('trStats');
+const PAL=['#6d5dfc','#22d3ee','#10b981','#f59e0b','#ec4899','#8b5cf6','#f97316','#14b8a6'];
+const donut=(t,o)=>{const e=Object.entries(o),tot=e.reduce((a,[,v])=>a+v,0)||1;let acc=0;const g=e.map(([,v],i)=>{const a=acc/tot*100;acc+=v;return`${PAL[i%8]} ${a}% ${acc/tot*100}%`}).join(',');
+return`<div class="card"><h3>${t}</h3><div class="bar" style="flex-wrap:nowrap;gap:16px"><div style="width:130px;height:130px;flex:none;border-radius:50%;background:conic-gradient(${g||'#ccc 0 100%'});-webkit-mask:radial-gradient(circle 38px,transparent 97%,#000 100%);mask:radial-gradient(circle 38px,transparent 97%,#000 100%)"></div><div>${e.map(([k,v],i)=>`<div><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${PAL[i%8]}"></i> ${esc(k)}: ${fa(v)} (${fa(Math.round(v/tot*100))}٪)</div>`).join('')||'داده‌ای نیست'}</div></div></div>`};
+const topK=(o,n=8)=>Object.fromEntries(Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,n)),srt=o=>Object.fromEntries(Object.entries(o).sort());
+const r5=render;render=function(){db.trStats??=[];r5();if(view[0]==='trStats')trStats($('#main'));window.lucide&&lucide.createIcons()};
+function trStats(m){const sk=db.mskills,tr=db.mtrain,rq=[...db.reqS.map(x=>({...x,t:'مهارت'})),...db.reqT.map(x=>({...x,t:'دوره'}))],done=rq.filter(x=>x.status===ST[2]).length,sc=tr.map(x=>x.score).filter(x=>x!=null&&x!==''),
+avg=sc.length?+(sc.reduce((a,b)=>a+b,0)/sc.length).toFixed(2):0,lv=x=>x.level==='سایر'?(x.levelOther||'سایر'):x.level;
+const cards=[['اعضا',db.members.length],['مهارت‌های ثبت‌شده',sk.length],['دوره‌های گذرانده',tr.length],['میانگین نمره دوره‌ها',avg],['مجموع موردنیازها',rq.length],['موردنیازهای باز',rq.filter(open).length],['موردنیازهای معوق',rq.filter(late).length],['درصد تکمیل موردنیازها',rq.length?Math.round(done/rq.length*100):0],['اعضای بدون مهارت',db.members.filter(x=>!of('mskills',x.id).length).length],['اعضای بدون دوره',db.members.filter(x=>!of('mtrain',x.id).length).length]];
+const bk=(a,f)=>group(a,f),bucket=n=>n>=17?'۱۷ تا ۲۰':n>=14?'۱۴ تا ۱۶٫۹':n>=10?'۱۰ تا ۱۳٫۹':'کمتر از ۱۰';
+m.innerHTML=`<h1>آمار و نمودار آموزش و مهارت</h1><div class="grid">${cards.map(([a,b])=>`<div class="card">${a}<div class="num">${fa(b)}</div></div>`).join('')}</div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(310px,1fr))">${donut('وضعیت موردنیازها',bk(rq,x=>x.status))}${donut('سطح تسلط مهارت‌ها',bk(sk,lv))}${donut('سطح دوره‌ها',bk(tr,lv))}${donut('موردنیازهای باز به تفکیک نوع',bk(rq.filter(open),x=>x.t))}
+${chart('مهارت‌ها به تفکیک دسته‌بندی',bk(sk,x=>name('cats',get('skills',x.skill).cat)))}${chart('پرتکرارترین مهارت‌ها',topK(bk(sk,x=>name('skills',x.skill))))}${chart('پرمخاطب‌ترین دوره‌ها',topK(bk(tr,x=>name('courses',x.course))))}${chart('توزیع نمرات دوره‌ها',bk(sc.map(n=>({n})),x=>bucket(x.n)))}
+${chart('دوره‌ها به تفکیک ماه شروع',srt(bk(tr.filter(x=>x.start),x=>jal(x.start).slice(0,7))))}${chart('تعداد مهارت هر عضو',srt(bk(db.members,x=>{const n=of('mskills',x.id).length;return n>=3?'۳ و بیشتر':pd(n)})))}</div>
+<div class="card"><h3>آمار دوره‌ها</h3><div id="t1"></div></div><div class="card"><h3>آمار مهارت‌ها</h3><div id="t2"></div></div>`;
+table($('#t1'),['دوره','شرکت‌کنندگان','میانگین نمره','موردنیاز (کل)','موردنیاز تکمیل‌شده'],db.courses.map(c=>{const t=tr.filter(x=>x.course===c.id),sc2=t.map(x=>x.score).filter(x=>x!=null&&x!==''),r=db.reqT.filter(x=>x.course===c.id);return{c:[c.title,new Set(t.map(x=>x.member)).size,sc2.length?+(sc2.reduce((a,b)=>a+b,0)/sc2.length).toFixed(2):'—',r.length,r.filter(x=>x.status===ST[2]).length],a:`<button data-ck="${c.id}">افراد مربوطه</button>`}}),{});
+table($('#t2'),['مهارت','دسته‌بندی','دارندگان','موردنیاز (کل)','موردنیاز باز'],db.skills.map(k=>{const r=db.reqS.filter(x=>x.skill===k.id);return{c:[k.title,name('cats',k.cat),new Set(sk.filter(x=>x.skill===k.id).map(x=>x.member)).size,r.length,r.filter(open).length],a:`<button data-sk="${k.id}">افراد مربوطه</button>`}}),{filters:[1]})}
+document.addEventListener('click',e=>{const t=e.target,d=t.closest('button')?.dataset||{};
+if(d.ck){pf={col:'دوره',val:name('courses',+d.ck)};view=['mtrain'];return render()}if(d.ur){unitSel=+d.ur;view=['unitRep'];return render()}if(d.sk){pf={col:'مهارت',val:name('skills',+d.sk)};view=['mskills'];return render()}if(d.pin)return recForm(false,+d.pin);if(d.pout)return recForm(true,+d.pout);
+const tr=t.closest('tr[data-row]');if(!tr||t.closest('button,a,input,select,label'))return;const[k,a,b]=tr.dataset.row.split(':');
+if(k==='member'||k==='unit'||k==='position'||k==='pcat'){view=[k,+a];tab=0;render()}else if(k==='prod'){prodId=+a;view=['product'];render()}else if(k==='rc')showRec(+a);else if(k==='edit')form(a,+b)});
+
+/* ===== اعداد فارسی در تمام صفحه ===== */
+const LD=/[0-9]/,pdn=x=>x.replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]),pdOk=e=>e.tagName==='TEXTAREA'||['text','search','tel'].includes(e.type);
+function pdAll(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>LD.test(n.nodeValue)&&!n.parentNode.closest('script,style,textarea,#login')?1:2}),a=[];
+while(w.nextNode())a.push(w.currentNode);a.forEach(n=>n.nodeValue=pdn(n.nodeValue));
+document.querySelectorAll('main input:not([data-pd]),dialog input:not([data-pd]),main textarea:not([data-pd]),dialog textarea:not([data-pd])').forEach(e=>{e.dataset.pd=1;if(pdOk(e)&&LD.test(e.value))e.value=pdn(e.value)})}
+document.addEventListener('input',e=>{const t=e.target;if(!t.closest||!pdOk(t)||t.closest('#login')||!LD.test(t.value))return;const p=t.selectionStart;t.value=pdn(t.value);try{t.setSelectionRange(p,p)}catch(x){}});
+/* ===== دکمه بازگشت در صفحات داخلی ===== */
+const INNER=['member','unit','product','position','pcat'],PARENT={member:'members',unit:'units',product:'products',position:'positions',pcat:'pcats'};
+let hist=[],lastSnap=null,goBack=false;
+const snap=()=>({view:[...view],tab,prodId}),vkey=x=>x.view[0]+':'+(x.view[0]==='product'?x.prodId:x.view[1]??''),
+valid=x=>{const[v,id]=x.view;return v==='member'?get('members',id):v==='unit'?get('units',id):v==='position'?get('positions',id):v==='pcat'?get('pcats',id):v==='product'?get('products',x.prodId):1},
+vlabel=x=>{const[v,id]=x.view;return v==='member'?(M(id)?'پرونده '+M(id):'پرونده اعضا'):v==='unit'?(name('units',id)||'واحدها'):v==='position'?(name('positions',id)?'اعضای جایگاه '+name('positions',id):'جایگاه‌ها'):v==='pcat'?(name('pcats',id)?'کالاهای '+name('pcats',id):'دسته‌بندی کالاها'):v==='product'?(name('products',x.prodId)||'کالاها'):v==='dash'?'داشبورد':v==='reports'?'گزارشات آموزش و مهارت‌ها':E[v]?E[v][0]:'صفحه قبل'};
+const rBk=render;render=function(){const c=snap();
+if(lastSnap&&vkey(lastSnap)!==vkey(c)){if(!goBack){if(INNER.includes(c.view[0])){hist.push(lastSnap);if(hist.length>30)hist.shift()}else hist=[]}}
+else if(!lastSnap&&!INNER.includes(c.view[0]))hist=[];
+goBack=false;rBk();lastSnap=snap();
+if(INNER.includes(view[0])){while(hist.length&&!valid(hist[hist.length-1]))hist.pop();
+const tg=hist[hist.length-1]||{view:[PARENT[view[0]]],tab:0,prodId};
+$('#main').insertAdjacentHTML('afterbegin',`<div class="back noprint"><button data-back>بازگشت به ${esc(vlabel(tg))}</button></div>`);window.lucide&&lucide.createIcons()}};
+document.addEventListener('click',e=>{if(!e.target.closest('[data-back]'))return;const x=hist.pop()||{view:[PARENT[view[0]]],tab:0,prodId};view=[...x.view];tab=x.tab||0;prodId=x.prodId;goBack=true;render()});
+
+/* دکمه‌های ورود/خروج در ردیف کالا و تصویر کالا در فرم ثبت/ویرایش */
+const inOut=p=>p.status==='غیرفعال'?'':`<button class="bi sm" data-i="1" data-pin="${p.id}" title="ثبت ورود">ورود</button> <button class="bo sm" data-i="1" data-pout="${p.id}" title="ثبت خروج">خروج</button> `;
+const form0=form;form=function(k,id,preset){form0(k,id,preset);if(k!=='products')return;
+const d=$('#dlg'),f=d.querySelector('form'),p=id?get('products',id):null;let img=p?.img||null,chg=false;
+const fs=document.createElement('fieldset');fs.innerHTML=`<legend>تصویر کالا</legend><div class="bar" style="grid-column:1/-1;margin:0"><img id="pimg" alt="تصویر کالا" style="max-width:120px;max-height:120px;border-radius:12px;display:${img?'block':'none'}" src="${img?esc(img):''}"><label style="flex:1;min-width:200px">انتخاب تصویر (حداکثر ۳ مگابایت)<input type="file" id="pimgf" accept="image/*"></label><button type="button" id="pimgx" ${img?'':'hidden'}>حذف تصویر</button></div>`;
+f.querySelector('#err').before(fs);
+const show=()=>{const i=$('#pimg');i.src=img||'';i.style.display=img?'block':'none';$('#pimgx').hidden=!img};
+$('#pimgf').onchange=async e=>{const fl=e.target.files[0];if(!fl)return;try{img=(await readFile(fl)).data;chg=true;show()}catch(m){toast(m);e.target.value=''}};
+$('#pimgx').onclick=()=>{img=null;chg=true;$('#pimgf').value='';show()};
+const os=f.onsubmit;f.onsubmit=async e=>{const n0=db.products.length;await os(e);if(!chg||d.open)return;const it=id?get('products',id):db.products[db.products.length-1];if(!it||(!id&&db.products.length===n0))return;if(img)it.img=img;else delete it.img;save();render()}};
+idbInit().then(()=>{ensureAdmin();heal();setLocked(!authed);render();obs();deco()});
+</script>
+</body>
+</html>
